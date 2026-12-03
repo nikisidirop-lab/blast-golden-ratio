@@ -3,1092 +3,1008 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLAST Golden Ratio · Mathematics Academy</title>
-
+<title>BLAST Golden Ratio · Symmetry Art Studio</title>
 <style>
 :root {
-  --navy: #101c3d;
+  --navy: #14265c;
   --blue: #2563eb;
-  --cyan: #0891b2;
-  --purple: #7c3aed;
+  --green: #16a34a;
+  --red: #dc2626;
   --gold: #f5c45e;
-  --cream: #f7f9fc;
-  --ink: #1e293b;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --cream: #fffaf0;
+  --ink: #1f2a44;
+  --muted: #5b6b85;
+  --line: #e3eaf5;
+  --cell: #2563eb;
 }
 
 * { box-sizing: border-box; }
 
+html { -webkit-text-size-adjust: 100%; }
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+  background: var(--cream);
   color: var(--ink);
-  background-color: var(--cream);
-  background-image:
-    linear-gradient(#e7edf7 1px, transparent 1px),
-    linear-gradient(90deg, #e7edf7 1px, transparent 1px);
-  background-size: 28px 28px;
 }
 
 header {
-  position: relative;
-  overflow: hidden;
-  background: var(--navy);
+  background:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--navy);
   color: white;
-  padding: 30px 20px 26px;
   text-align: center;
-  border-bottom: 4px solid var(--gold);
+  padding: 26px 18px 22px;
+  border-bottom: 6px solid var(--gold);
 }
-
-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-  background-size: 28px 28px;
-  pointer-events: none;
-}
-
-.phi-mark {
-  position: absolute;
-  right: 3%;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: Georgia, serif;
-  font-size: 190px;
-  line-height: 1;
-  color: rgba(245,196,94,.1);
-  pointer-events: none;
-}
-
-header > * { position: relative; }
 
 .brand {
-  margin: 0 0 10px;
-  color: var(--gold);
+  margin: 0;
   font-size: 13px;
   font-weight: bold;
   letter-spacing: 6px;
+  color: var(--gold);
 }
 
 header h1 {
-  margin: 0;
-  font-size: clamp(28px, 5vw, 44px);
+  margin: 4px 0 0;
+  font-size: clamp(30px, 7vw, 50px);
   letter-spacing: 2px;
 }
 
-header h2 {
-  margin: 8px 0 6px;
-  color: var(--gold);
-  font-size: clamp(15px, 2.4vw, 20px);
+.sub-brand {
+  margin: 2px 0 8px;
+  font-size: clamp(16px, 3.4vw, 22px);
   letter-spacing: 3px;
-}
-
-header p { color: #cbd5e1; margin: 10px 0 0; }
-
-.phi-strip {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.phi-strip span {
-  font-family: var(--mono);
-  font-size: 13px;
-  padding: 6px 12px;
-  border: 1px solid rgba(255,255,255,.28);
-  border-radius: 999px;
-  color: #e2e8f0;
-}
-
-.container {
-  width: min(1050px, 94%);
-  margin: 26px auto;
-}
-
-.panel {
-  background: white;
-  padding: 24px;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  box-shadow: 0 6px 20px #101c3d0d;
-  margin-bottom: 20px;
-}
-
-h2, h3 { color: var(--navy); }
-
-.subtitle {
-  color: var(--muted);
-  line-height: 1.65;
-}
-
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 12px;
-  margin: 20px 0 4px;
-}
-
-.stat {
-  background: #f8fafc;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px 16px;
-}
-
-.stat b {
-  display: block;
-  font-family: var(--mono);
-  font-size: 20px;
-  color: var(--blue);
-  margin-bottom: 4px;
-}
-
-.stat span {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.45;
-}
-
-.grade-options, .day-options {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.day-options {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-button {
-  border: none;
-  border-radius: 12px;
-  padding: 15px 18px;
-  font-size: 16px;
+  color: var(--gold);
   font-weight: bold;
-  cursor: pointer;
-  transition: .2s;
 }
 
-button:hover { transform: translateY(-2px); }
+.tagline { margin: 0; color: #dbeafe; font-size: 17px; }
 
-.grade-button {
-  color: white;
-  min-height: 118px;
-  font-size: 22px;
-  text-align: left;
-}
+.wrap { width: min(980px, 94%); margin: 0 auto; padding: 18px 0 10px; }
 
-.grade-button small {
-  display: block;
-  margin-top: 6px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: normal;
-  letter-spacing: .04em;
-  opacity: .9;
-}
-
-.grade2 { background: var(--blue); }
-.grade4 { background: var(--navy); }
-
-.day-button {
-  background: #eef2f9;
-  color: var(--navy);
-  font-family: var(--mono);
-  font-size: 14px;
-  letter-spacing: .04em;
-}
-
-.day-button.active {
-  background: var(--navy);
-  color: white;
-}
-
-.back-button {
-  background: #eef2f9;
-  color: var(--navy);
-  margin-bottom: 15px;
-}
-
-.primary-button {
-  background: var(--blue);
-  color: white;
-  width: 100%;
-}
-
-.hidden { display: none !important; }
-
-.lesson-heading {
-  background: #eff6ff;
-  border-left: 5px solid var(--blue);
-  padding: 18px;
-  border-radius: 10px;
-}
-
-.lesson-heading p { margin: 6px 0; }
-
-.formula-chip {
-  display: inline-block;
-  margin-top: 10px;
-  font-family: var(--mono);
-  font-size: 14px;
-  color: var(--navy);
+.card {
   background: white;
-  border: 1px solid #bfdbfe;
-  border-radius: 999px;
-  padding: 7px 14px;
-}
-
-.step-label {
-  display: block;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-
-.activity {
   border: 1px solid var(--line);
-  padding: 18px;
-  border-radius: 12px;
-  margin: 12px 0;
+  border-radius: 20px;
+  padding: 22px;
+  margin: 16px 0;
+  box-shadow: 0 6px 20px #14265c10;
 }
 
-.activity h3 { margin: 0 0 8px; }
-
-.math-panel {
-  background: linear-gradient(#f8fbff, #eef5ff);
-  border: 1px solid #dbeafe;
-  border-radius: 14px;
-  padding: 18px;
-  margin: 12px 0;
+h2 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 4.6vw, 28px);
+  color: var(--navy);
 }
 
-.math-panel h3 { margin-top: 0; }
+.lead { margin: 6px 0 4px; font-size: 19px; }
 
-.math-grid {
+.steps3 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   margin-top: 14px;
 }
 
-.tool {
-  background: white;
+.mini {
+  background: #eff6ff;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 17px;
+  text-align: center;
+}
+
+.mini b {
+  display: block;
+  font-size: 26px;
+  color: var(--blue);
+}
+
+.vocab {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.word {
+  background: #f8fafc;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 14px;
 }
 
-.tool h4 {
-  margin: 0 0 8px;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--navy);
-}
+.word .icon { font-size: 26px; display: block; }
 
-.tool-hint {
-  margin: 0 0 10px;
-  font-size: 13px;
+.word b { display: block; color: var(--navy); font-size: 19px; }
+
+.word span { color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+.grown-up {
+  margin: 16px 0 0;
+  font-size: 14px;
   color: var(--muted);
-  line-height: 1.5;
+  background: #fffbeb;
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 10px 12px;
 }
 
-.tool-row {
+.picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pick-btn {
+  font: inherit;
+  cursor: pointer;
+  background: white;
+  color: var(--navy);
+  border: 3px solid #dbe4f2;
+  border-radius: 18px;
+  padding: 14px 10px;
+  min-height: 128px;
+  transition: .15s;
+}
+
+.pick-btn:hover { transform: translateY(-2px); border-color: #bfd4f5; }
+
+.pick-btn.active {
+  border-color: var(--blue);
+  background: #eff6ff;
+  box-shadow: inset 0 0 0 3px #bfdbfe;
+}
+
+.pick-emoji { display: block; font-size: 46px; line-height: 1.1; }
+
+.pick-name { display: block; font-weight: bold; font-size: 19px; margin-top: 4px; }
+
+.pick-sub { display: block; font-size: 14px; color: var(--muted); }
+
+.studio-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 18px;
+}
+
+.studio-head h3 { margin: 0; font-size: 21px; color: var(--navy); }
+
+.pill {
+  display: inline-block;
+  background: #eff6ff;
+  color: var(--blue);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.steps { margin: 10px 0 4px; padding-left: 26px; }
+
+.steps li { margin: 5px 0; font-size: 17px; }
+
+.board-labels {
+  display: grid;
+  grid-template-columns: 1fr 30px 1fr;
+  gap: 0 6px;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: .5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.board-wrap {
+  display: grid;
+  grid-template-columns: 1fr 30px 1fr;
+  gap: 0 6px;
+  align-items: stretch;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px;
+}
+
+.half {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  margin: 0;
+  border: 2px solid #dbe4f2;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font: inherit;
+  transition: background .1s, border-color .1s;
+}
+
+.half.left .cell:hover { border-color: var(--blue); }
+
+.half.right .cell { border-style: dashed; border-color: #e6d3a3; background: #fffdf6; }
+
+.cell:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+.cell.on {
+  background: var(--cell);
+  border-color: rgba(0,0,0,.12);
+}
+
+.cell.hint { border: 2px dashed #94a3b8; background: #eef2f7; }
+
+.cell.on.hint { background: var(--cell); }
+
+.mirror-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.mirror-emoji { font-size: 18px; line-height: 1; }
+
+.mirror-bar {
+  flex: 1;
+  width: 0;
+  border-left: 3px dashed var(--navy);
+}
+
+.board-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  align-items: flex-end;
+  margin-top: 14px;
 }
 
-.tool label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.tool input {
-  width: 78px;
-  padding: 8px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
+.btn {
   font: inherit;
-  font-family: var(--mono);
-  color: var(--navy);
-}
-
-.tool-btn {
-  background: var(--navy);
-  color: white;
-  padding: 9px 14px;
-  font-size: 13px;
-  border-radius: 8px;
-}
-
-.tool-btn.ghost {
-  background: #e2e8f0;
-  color: var(--navy);
-}
-
-.tool-btn:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.tool-out {
-  font-family: var(--mono);
-  font-size: 14px;
-  color: #0f766e;
-  background: #f0fdfa;
-  border-radius: 8px;
-  padding: 9px 11px;
-  margin: 10px 0 0;
-  line-height: 1.5;
-}
-
-.tool-out.bad {
-  color: #b91c1c;
-  background: #fef2f2;
-}
-
-.seq {
-  font-family: var(--mono);
-  font-size: 15px;
-  letter-spacing: .04em;
-  color: var(--navy);
-  word-break: break-word;
-  margin: 0 0 8px;
-}
-
-.spiral-wrap { text-align: center; }
-
-.spiral-wrap svg {
-  width: 100%;
-  max-width: 340px;
-  height: auto;
-}
-
-.spiral-caption {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.time-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.time-item {
-  background: #f1f5f9;
-  padding: 12px 14px;
-  border-radius: 10px;
-  font-size: 14px;
-}
-
-.time-item strong {
-  display: block;
-  color: var(--blue);
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .06em;
-  margin-bottom: 3px;
-}
-
-.time-item.math-time {
-  background: #dbeafe;
-}
-
-.time-item.math-time strong { color: var(--navy); }
-
-.reading {
-  background: #fffdf7;
-  border-left: 4px solid var(--gold);
-  padding: 14px 16px;
-  line-height: 1.65;
-  border-radius: 8px;
-  font-size: 15px;
-}
-
-.art-card {
-  background: #fdfaf3;
-  border: 1px dashed #e7d9b8;
-  border-radius: 12px;
-  padding: 16px;
-  margin: 12px 0;
-}
-
-.art-card h3 {
-  margin: 0 0 8px;
-  font-size: 17px;
-  color: #6b5b33;
-}
-
-.art-tag {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: #8a7440;
-  background: #f6ecd2;
-  border-radius: 999px;
-  padding: 3px 9px;
-  margin-bottom: 8px;
-}
-
-.art-card p { font-size: 15px; line-height: 1.6; }
-
-.checklist label {
-  display: block;
-  padding: 7px 0;
-  line-height: 1.5;
-  font-size: 15px;
+  font-weight: bold;
   cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  background: var(--blue);
+  color: white;
+  font-size: 17px;
+  transition: .15s;
 }
 
-.checklist input {
-  margin-right: 10px;
-  accent-color: var(--blue);
-  transform: scale(1.15);
+.btn:hover { transform: translateY(-2px); }
+
+.btn.ghost { background: #e8edf7; color: var(--navy); }
+
+.status {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #eff6ff;
+  border-radius: 12px;
+  font-weight: bold;
+  color: var(--navy);
+  font-size: 17px;
 }
 
-.progress-track {
-  height: 10px;
-  background: #e2e8f0;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 12px 0;
+.status.win { background: #ecfdf5; color: #166534; }
+
+.quiz { display: grid; gap: 14px; margin-top: 16px; }
+
+.q {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  background: #fbfdff;
 }
 
-.progress-fill {
-  height: 100%;
-  width: 0;
-  background: var(--cyan);
-  transition: .3s;
-}
+.q-text { margin: 0 0 10px; font-weight: bold; font-size: 18px; color: var(--navy); }
 
-.reflection {
-  width: 100%;
-  min-height: 90px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  padding: 12px;
+.answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.ans {
   font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  border: 2px solid #dbe4f2;
+  background: white;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 12px 8px;
+  line-height: 1.35;
 }
 
-.materials {
-  background: #f5f3ff;
-  padding: 14px 16px;
-  border-radius: 10px;
-  line-height: 1.7;
-  font-size: 14px;
+.ans:hover { border-color: var(--blue); }
+
+.ans:disabled { cursor: default; opacity: 1; }
+
+.ans.correct { background: #dcfce7; border-color: var(--green); color: #14532d; font-weight: bold; }
+
+.ans.wrong { background: #fee2e2; border-color: var(--red); color: #7f1d1d; }
+
+.ans.silent { opacity: .55; }
+
+.score { margin-top: 14px; font-weight: bold; color: var(--navy); font-size: 18px; }
+
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+
+.match h3 { margin: 0 0 8px; font-size: 17px; color: var(--muted); }
+
+.match-col { display: grid; gap: 8px; align-content: start; }
+
+.match-item {
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  border: 2px solid #dbe4f2;
+  background: white;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 12px 14px;
+  transition: .12s;
+}
+
+.match-item:hover { border-color: var(--blue); }
+
+.match-item.sel { border-color: var(--blue); background: #eff6ff; }
+
+.match-item.done {
+  border-color: var(--green);
+  background: #ecfdf5;
+  color: #166534;
+  font-weight: bold;
+  cursor: default;
+}
+
+.match-item.bad { animation: shake .35s; border-color: var(--red); background: #fee2e2; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
 }
 
 footer {
   text-align: center;
   color: var(--muted);
-  padding: 25px;
-  font-size: 13px;
+  padding: 26px 16px 34px;
+  font-size: 15px;
 }
 
-@media(max-width: 760px) {
-  .phi-mark { display: none; }
-  .stat-grid { grid-template-columns: 1fr; }
-  .math-grid { grid-template-columns: 1fr; }
+.board-labels, .board-wrap { max-width: 560px; margin-left: auto; margin-right: auto; }
+
+@media (max-width: 760px) {
+  .steps3 { grid-template-columns: 1fr; }
+  .answers { grid-template-columns: 1fr; }
+  .match { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .match-item { font-size: 15px; padding: 10px; }
 }
 
-@media(max-width: 650px) {
-  .grade-options { grid-template-columns: 1fr; }
-  .day-options { grid-template-columns: repeat(2, 1fr); }
-  .time-grid { grid-template-columns: 1fr; }
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  .card { padding: 16px; }
+  .picker { gap: 8px; }
+  .pick-btn { min-height: 112px; padding: 10px 6px; }
+  .pick-emoji { font-size: 38px; }
+  .pick-name { font-size: 16px; }
+  .pick-sub { display: none; }
+  .board-wrap { padding: 4px; grid-template-columns: 1fr 14px 1fr; gap: 0 2px; }
+  .board-labels { grid-template-columns: 1fr 14px 1fr; }
+  #studio { padding-left: 10px; padding-right: 10px; }
+  .half { gap: 3px; }
+  .cell { border-radius: 6px; }
+  .btn { padding: 12px 14px; font-size: 16px; }
+  .steps li { font-size: 16px; }
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="phi-mark">φ</div>
   <p class="brand">BLAST</p>
   <h1>GOLDEN RATIO</h1>
-  <h2>MATHEMATICS ACADEMY</h2>
-  <p>Patterns, sequences and proportion — with a holiday art studio at the end.</p>
-  <div class="phi-strip">
-    <span>φ = 1.6180339887</span>
-    <span>1, 1, 2, 3, 5, 8, 13, 21</span>
-    <span>4 maths missions</span>
-  </div>
+  <p class="sub-brand">SYMMETRY ART STUDIO</p>
+  <p class="tagline">Draw on the left. The right copies itself!</p>
 </header>
 
-<main class="container">
+<main class="wrap">
 
-  <section id="home" class="panel">
-    <h2>Welcome, Mathematicians!</h2>
-    <p class="subtitle">
-      Four lessons of number patterns, sequences and proportion. Every mission
-      starts in the maths lab, then you write it up, and only at the end do you
-      take it into the art studio to see the maths on paper.
-    </p>
+  <section class="card">
+    <h2>👋 Hello, artists!</h2>
+    <p class="lead">Today we draw with squares. We make both sides look the same.</p>
+    <p class="lead">This is called <b>symmetry</b>. 🦋</p>
 
-    <div class="stat-grid">
-      <div class="stat">
-        <b>φ ≈ 1.618</b>
-        <span>The Golden Ratio: one length divided by a smaller one.</span>
-      </div>
-      <div class="stat">
-        <b>1, 1, 2, 3, 5, 8…</b>
-        <span>Fibonacci: each number is the sum of the two before it.</span>
-      </div>
-    </div>
-
-    <h3>Choose your grade to begin:</h3>
-
-    <div class="grade-options">
-      <button class="grade-button grade2"
-        onclick="chooseGrade(2)">
-        Grade 2
-        <small>Counting, patterns &amp; shapes</small>
-      </button>
-
-      <button class="grade-button grade4"
-        onclick="chooseGrade(4)">
-        Grade 4
-        <small>Sequences, proportion &amp; proof</small>
-      </button>
+    <div class="steps3">
+      <div class="mini"><b>1</b>Pick a picture.</div>
+      <div class="mini"><b>2</b>Tap squares on the left.</div>
+      <div class="mini"><b>3</b>Watch the right copy it!</div>
     </div>
   </section>
 
-  <section id="classroom" class="panel hidden">
-    <button class="back-button" onclick="goHome()">
-      ← Change Grade
-    </button>
+  <section class="card">
+    <h2>📚 Words to know</h2>
+    <p class="lead">Say each word out loud. 👄</p>
 
-    <h2 id="gradeTitle"></h2>
-    <p class="subtitle" id="gradeDescription"></p>
-
-    <h3>Your Four Maths Missions</h3>
-
-    <div class="day-options" id="dayButtons"></div>
-
-    <p id="progressText">0 of 4 missions completed</p>
-    <div class="progress-track">
-      <div id="progressFill" class="progress-fill"></div>
+    <div class="vocab">
+      <div class="word">
+        <span class="icon">🦋</span>
+        <b>Symmetry</b>
+        <span>Both sides look the same.</span>
+      </div>
+      <div class="word">
+        <span class="icon">┃</span>
+        <b>Mirror line</b>
+        <span>The line in the middle.</span>
+      </div>
+      <div class="word">
+        <span class="icon">🪞</span>
+        <b>Reflection</b>
+        <span>A copy that is flipped.</span>
+      </div>
+      <div class="word">
+        <span class="icon">½</span>
+        <b>Half</b>
+        <span>One of two equal parts.</span>
+      </div>
+      <div class="word">
+        <span class="icon">◻️</span>
+        <b>Square</b>
+        <span>4 equal sides. 4 corners.</span>
+      </div>
+      <div class="word">
+        <span class="icon">🔁</span>
+        <b>Pattern</b>
+        <span>Something that repeats.</span>
+      </div>
     </div>
 
-    <div id="lessonContent"></div>
+    <p class="grown-up"><b>Grown-up note:</b> we use a vertical line of symmetry on a square grid. The Golden Ratio (φ ≈ 1.6) is about sizes; symmetry is about matching. Keep the focus on “same on both sides”.</p>
   </section>
 
+  <section class="card" id="studio">
+    <h2>🎨 My turn</h2>
+    <p class="lead"><b>Step 1:</b> pick a picture.</p>
+
+    <div class="picker" id="picker">
+      <button class="pick-btn active" data-pic="tree" onclick="pick('tree')">
+        <span class="pick-emoji">🎄</span>
+        <span class="pick-name">Tree</span>
+        <span class="pick-sub">Green squares</span>
+      </button>
+      <button class="pick-btn" data-pic="santa" onclick="pick('santa')">
+        <span class="pick-emoji">🎅</span>
+        <span class="pick-name">Santa</span>
+        <span class="pick-sub">Red squares</span>
+      </button>
+      <button class="pick-btn" data-pic="present" onclick="pick('present')">
+        <span class="pick-emoji">🎁</span>
+        <span class="pick-name">Present</span>
+        <span class="pick-sub">Gold squares</span>
+      </button>
+    </div>
+
+    <div class="studio-head">
+      <h3 id="studioTitle">🎄 Tree</h3>
+      <span class="pill" id="studioPill">8 rows · 4 + 4 squares</span>
+    </div>
+
+    <p class="lead"><b>Step 2:</b> read the steps. Tap squares on the left.</p>
+    <ol class="steps" id="stepList"></ol>
+
+    <div class="board-labels">
+      <span>👈 YOU DRAW HERE</span>
+      <span></span>
+      <span>MIRROR COPIES 👉</span>
+    </div>
+
+    <div class="board-labels" style="margin-top:4px">
+      <span id="leftCount">0 squares</span>
+      <span>🪞</span>
+      <span id="rightCount">0 squares</span>
+    </div>
+
+    <div class="board-wrap" id="boardWrap">
+      <div class="half left" id="leftHalf" aria-label="Left side, you draw here"></div>
+      <div class="mirror-col" aria-hidden="true">
+        <span class="mirror-emoji">🪞</span>
+        <span class="mirror-bar"></span>
+      </div>
+      <div class="half right" id="rightHalf" aria-label="Right side, the mirror copy"></div>
+    </div>
+
+    <div class="board-actions">
+      <button class="btn ghost" id="hintBtn" onclick="toggleHint()">👀 Show the picture</button>
+      <button class="btn ghost" onclick="clearBoard()">🧽 Clear</button>
+    </div>
+
+    <p class="status" id="status" aria-live="polite">Tap a square on the left to start!</p>
+  </section>
+
+  <section class="card" id="quiz">
+    <h2>🧠 Quick quiz</h2>
+    <p class="lead">Pick one answer. Green means you got it!</p>
+    <div class="quiz" id="quizList"></div>
+    <p class="score" id="quizScore">Score: 0 of 5</p>
+  </section>
+
+  <section class="card" id="matching">
+    <h2>🧩 Matching game</h2>
+    <p class="lead">Tap a word. Then tap its meaning.</p>
+
+    <div class="match">
+      <div>
+        <h3>WORD</h3>
+        <div class="match-col" id="matchWords"></div>
+      </div>
+      <div>
+        <h3>MEANING</h3>
+        <div class="match-col" id="matchMeans"></div>
+      </div>
+    </div>
+
+    <p class="status" id="matchStatus" aria-live="polite">0 of 4 pairs matched.</p>
+  </section>
 </main>
 
 <footer>
-  BLAST Golden Ratio · Mathematics Academy · Count · Pattern · Prove · Then paint
+  BLAST Golden Ratio · Symmetry Art Studio · Same on both sides 🪞
 </footer>
 
 <script>
-const lessons = {
-  2: [
-    {
-      title: "Day 1: Discovering Patterns",
-      theme: "What is the Golden Ratio?",
-      objective: "Notice repeating patterns and compare large and small shapes.",
-      formula: "φ ≈ 1.618",
-      reading: "Look around you! Nature, flowers, shells and plants can show beautiful patterns. Mathematicians study these patterns. One interesting idea is called the Golden Ratio. It is a special relationship between two sizes. Its number is about 1.618. Today we will become pattern detectives!",
-      maths: "Look at the number pattern: 1, 1, 2, 3, 5, 8. Count how the numbers grow. Find two shapes where one is bigger than the other. Describe what you notice.",
-      writing: "Finish these sentences: I noticed a pattern in... My big shape is... My small shape is... I like patterns because...",
-      artTitle: "Holiday ornament",
-      art: "Sketch a large ornament on your art block. Add smaller circles, stars, lines and repeating decorations. Choose a festive colour palette. If using wooden rectangles, sketch your design first and paint your ornament on the wood.",
-      supplies: "Art blocks, pencils, erasers, wooden rectangles, paints, brushes, water pots, crayons and festive picture references.",
-      steps: [
-        "Draw one large holiday ornament.",
-        "Add three or more smaller shapes.",
-        "Create a repeating pattern.",
-        "Choose holiday colours.",
-        "Paint your design on a wooden rectangle if available."
-      ],
-      reflection: "What pattern did you use in your artwork?"
-    },
-    {
-      title: "Day 2: Fibonacci Christmas Tree",
-      theme: "How do numbers grow?",
-      objective: "Explore a growing number pattern and use it to plan a tree.",
-      formula: "F(n) = F(n−1) + F(n−2)",
-      reading: "A number sequence is a list of numbers in a special order. The Fibonacci sequence begins 1, 1, 2, 3, 5, 8, 13. Each new number is made by adding the two numbers before it. This pattern can inspire designs in nature and art.",
-      maths: "Build the sequence using counters or drawings. Start with 1, 1. Add the previous two numbers to find the next number. Notice how the numbers grow.",
-      writing: "Write the next three numbers in the sequence. Then complete: My Christmas tree has... My pattern grows by...",
-      artTitle: "Fibonacci Christmas tree",
-      art: "Sketch a Christmas tree with five layers. Make the layers different sizes, from small at the top to large at the bottom. Decorate each layer with repeating shapes. Use the number sequence to inspire the number or size of decorations.",
-      supplies: "Art blocks, wooden rectangles, pencils, rulers, paints, brushes, number cards and counters.",
-      steps: [
-        "Write the sequence 1, 1, 2, 3, 5, 8.",
-        "Sketch five tree layers.",
-        "Make each layer a different size.",
-        "Add repeating decorations.",
-        "Paint the finished tree."
-      ],
-      reflection: "How did your tree show a growing pattern?"
-    },
-    {
-      title: "Day 3: Holiday Spiral Wreath",
-      theme: "Exploring spirals and size",
-      objective: "Compare sizes and explore spiral-inspired designs.",
-      formula: "big ÷ small",
-      reading: "A spiral is a curved line that winds around a centre point. Some natural patterns look like spirals. Artists can use spirals to guide the way they arrange shapes and decorations.",
-      maths: "Draw a large circle, a medium circle and a small circle. Compare their sizes. Put three shapes in order from largest to smallest.",
-      writing: "Describe your wreath. What shapes did you use? Which shape is the biggest? Which shape is the smallest?",
-      artTitle: "Holiday wreath",
-      art: "Draw a large circle on your art block. Add smaller circles and curved lines around it. Decorate it with leaves, berries, bows and stars. Try arranging the decorations from large to small. Paint your design on a wooden rectangle.",
-      supplies: "Art blocks, wooden rectangles, pencils, circular templates, rulers, green, red and gold paints, brushes.",
-      steps: [
-        "Draw a large circle.",
-        "Add smaller circles around the centre.",
-        "Draw a curved spiral-inspired guide.",
-        "Add leaves, berries and a bow.",
-        "Paint and decorate your wreath."
-      ],
-      reflection: "How did you use large and small shapes?"
-    },
-    {
-      title: "Day 4: My Holiday Masterpiece",
-      theme: "Putting our learning together",
-      objective: "Create an original artwork using patterns, shapes and size.",
-      formula: "pattern + proportion",
-      reading: "We have explored patterns, number sequences, shapes and spirals. Artists use ideas from mathematics to plan pictures. Today you will use your imagination to create a holiday masterpiece.",
-      maths: "Choose a pattern or sequence from the previous lessons. Draw a large shape and at least three smaller shapes. Put them in a size order.",
-      writing: "My artwork is called... I used a pattern by... My favourite part is... I learned that...",
-      artTitle: "Holiday masterpiece",
-      art: "Choose a Christmas tree, snowflake, ornament, wreath or your own holiday idea. Sketch on your art block first. Transfer or redraw the design onto a wooden rectangle and paint it. Include a pattern, large and small shapes, and a spiral or sequence-inspired detail.",
-      supplies: "Art blocks, wooden rectangles, pencils, erasers, rulers, paints, brushes, water pots and aprons.",
-      steps: [
-        "Choose your holiday artwork.",
-        "Sketch your design on the art block.",
-        "Include a pattern and large and small shapes.",
-        "Paint your design on a wooden rectangle.",
-        "Give your artwork a title.",
-        "Share your artwork with the class."
-      ],
-      reflection: "What did you learn about patterns and art?"
-    }
-  ],
+const ROWS = 8;
+const COLS = 4;
 
-  4: [
-    {
-      title: "Day 1: Understanding the Golden Ratio",
-      theme: "Discovering mathematical relationships",
-      objective: "Understand the Golden Ratio as an approximate relationship and explore patterns.",
-      formula: "φ = (1 + √5) ÷ 2 ≈ 1.618",
-      reading: "The Golden Ratio is a special mathematical relationship. Its value is approximately 1.618. It can be explored in geometry, design and some patterns in nature. The Fibonacci sequence begins 1, 1, 2, 3, 5, 8, 13. As consecutive numbers in the sequence get larger, their ratios approach the Golden Ratio.",
-      maths: "Divide consecutive Fibonacci numbers: 2 ÷ 1 = 2; 3 ÷ 2 = 1.5; 5 ÷ 3 ≈ 1.67; 8 ÷ 5 = 1.6. Notice how the answers move closer to 1.618.",
-      writing: "Write a paragraph explaining the Golden Ratio. Include the words ratio, pattern, relationship and approximately. Describe one pattern you noticed.",
-      artTitle: "Golden holiday ornament",
-      art: "Sketch an ornament using a large shape and smaller shapes. Experiment with sizes that have an approximate 1.6 relationship. For example, compare lengths of 8 cm and 5 cm. Add decorative patterns and paint the final design on a wooden rectangle.",
-      supplies: "Art blocks, wooden rectangles, rulers, pencils, calculators, paints, brushes and measuring tapes.",
-      steps: [
-        "Write the Fibonacci sequence.",
-        "Calculate two consecutive number ratios.",
-        "Sketch an ornament.",
-        "Compare a large and small measurement.",
-        "Paint your design on a wooden rectangle."
-      ],
-      reflection: "How can mathematics help artists plan a design?"
-    },
-    {
-      title: "Day 2: Fibonacci Christmas Tree",
-      theme: "Number sequences and visual design",
-      objective: "Use the Fibonacci sequence to plan a growing visual pattern.",
-      formula: "1, 1, 2, 3, 5, 8, 13, 21, 34",
-      reading: "The Fibonacci sequence is a number pattern where each number is the sum of the two before it. The sequence begins 1, 1, 2, 3, 5, 8, 13. Artists and designers can use sequences to inspire repeated shapes, growing patterns and spiral designs.",
-      maths: "Continue the sequence to 21 and 34. Compare 13 ÷ 8, 21 ÷ 13 and 34 ÷ 21. Record your answers and compare them with 1.618.",
-      writing: "Explain the Fibonacci rule in your own words. Write how you used the sequence to plan your Christmas tree.",
-      artTitle: "Fibonacci Christmas tree",
-      art: "Sketch a tree with branches or layers inspired by the sequence 1, 1, 2, 3, 5, 8, 13. Use the numbers to guide the quantity or size of decorations. Label the sequence and paint the design on a wooden rectangle.",
-      supplies: "Art blocks, wooden rectangles, rulers, pencils, calculators, paints, brushes and number cards.",
-      steps: [
-        "Extend the Fibonacci sequence.",
-        "Calculate three consecutive ratios.",
-        "Sketch a Christmas tree with growing layers.",
-        "Use Fibonacci numbers to inspire the decorations.",
-        "Label your mathematical pattern.",
-        "Paint the final design."
-      ],
-      reflection: "How did the Fibonacci sequence influence your design?"
-    },
-    {
-      title: "Day 3: Golden Spiral Wreath",
-      theme: "Proportion and spiral design",
-      objective: "Explore proportional relationships and use a spiral as a design guide.",
-      formula: "8 ÷ 5 = 1.6",
-      reading: "A Golden Spiral is a spiral inspired by the Golden Ratio. It can be constructed using a sequence of connected squares with growing side lengths based on Fibonacci numbers. Real-world spirals can be more varied, but the idea is useful for exploring mathematical design.",
-      maths: "Draw squares with side lengths 1, 1, 2, 3, 5 and 8 units. Arrange them to explore a spiral. Compare the lengths of 8 and 5. Calculate 8 ÷ 5.",
-      writing: "Write an explanation of how your spiral grows. Include the terms proportion, measurement, sequence and spiral.",
-      artTitle: "Golden spiral wreath",
-      art: "Sketch a wreath using a spiral guide. Add decorations that become larger or smaller along the curve. Use a ruler to measure at least three elements and label the measurements. Paint your design on a wooden rectangle.",
-      supplies: "Art blocks, wooden rectangles, rulers, pencils, compasses, paints, brushes and square templates.",
-      steps: [
-        "Draw a series of Fibonacci-inspired squares.",
-        "Explore a spiral guide.",
-        "Sketch a wreath around the spiral.",
-        "Add three measured decorative elements.",
-        "Label the measurements.",
-        "Paint your finished wreath."
-      ],
-      reflection: "How did proportion help you organize your design?"
-    },
-    {
-      title: "Day 4: Golden Ratio Holiday Showcase",
-      theme: "Create, explain and present",
-      objective: "Apply mathematical ideas to an original artwork and explain design choices.",
-      formula: "a ÷ b ≈ φ",
-      reading: "Mathematics and art can work together. Patterns, sequences, spirals and proportions help artists plan their designs. The Golden Ratio is one way to explore relationships between sizes. Today you will combine these ideas in your own creative project.",
-      maths: "Choose a Fibonacci sequence, spiral or proportional relationship. Include at least three measurements or labelled mathematical features in your design.",
-      writing: "Write an artist statement explaining your artwork. Include its title, your mathematical inspiration, the patterns or proportions you used, and what you learned.",
-      artTitle: "Your holiday masterpiece",
-      art: "Choose a Christmas tree, snowflake, wreath, ornament or original holiday design. First sketch on your art block. Then paint your final design on a wooden rectangle. Include a sequence, spiral or proportional relationship and label your mathematical choices.",
-      supplies: "Art blocks, wooden rectangles, rulers, pencils, erasers, calculators, paints, brushes, aprons and display materials.",
-      steps: [
-        "Choose your holiday design.",
-        "Plan a mathematical pattern or spiral.",
-        "Sketch the design on your art block.",
-        "Add at least three labelled measurements or mathematical features.",
-        "Paint the final design on a wooden rectangle.",
-        "Write your artist statement.",
-        "Present your masterpiece to the class."
-      ],
-      reflection: "What mathematical idea are you most proud of applying?"
-    }
-  ]
+const pictures = {
+  tree: {
+    name: "Tree",
+    emoji: "🎄",
+    color: "#16a34a",
+    grid: ["...#", "..##", "..##", ".###", ".###", "####", "..##", "..##"],
+    steps: [
+      "Bottom two rows: tap the 2 squares near the middle. This is the trunk.",
+      "Go up 1 row: tap all 4 squares. This is the widest branch.",
+      "Go up 2 rows: in each row, tap the 3 squares near the middle.",
+      "Go up 2 rows: in each row, tap the 2 squares near the middle.",
+      "Top row: tap the 1 square next to the middle. 🎉 Your tree is done!"
+    ]
+  },
+  santa: {
+    name: "Santa",
+    emoji: "🎅",
+    color: "#dc2626",
+    grid: ["...#", "..##", ".###", "####", "####", "..##", "..##", "...."],
+    steps: [
+      "Top 3 rows: tap 1 square, then 2 squares, then 3 squares. Stay near the middle.",
+      "Next row: tap all 4 squares. This is the hat brim.",
+      "Next row: tap all 4 squares. This is the face.",
+      "Bottom 2 rows: tap the 2 squares near the middle. This is the beard.",
+      "Check your board: the right side copied the left. 🎉"
+    ]
+  },
+  present: {
+    name: "Present",
+    emoji: "🎁",
+    color: "#d97706",
+    grid: ["....", "..##", "..##", "####", "####", "####", "####", "####"],
+    steps: [
+      "Top two filled rows: tap the 2 squares near the middle. This is the bow.",
+      "Next row: tap all 4 squares. This is the top of the box.",
+      "Keep going down: tap all 4 squares in every row.",
+      "Look for the ribbon. It is in the middle of the box.",
+      "Check your board: is the right side the same as the left? 🎉"
+    ]
+  }
 };
 
-let currentGrade = 2;
-let currentDay = 0;
-let fib = [1, 1];
-let ratioBig = 8;
-let ratioSmall = 5;
+let currentPic = "tree";
+let filled = new Array(ROWS * COLS).fill(false);
+let hintOn = false;
 
-const PHI = 1.6180339887;
-const FIB_LIMIT = 16;
+function thisPic() { return pictures[currentPic]; }
 
-function chooseGrade(grade) {
-  currentGrade = grade;
-  currentDay = 0;
+function idx(r, c) { return r * COLS + c; }
 
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("classroom").classList.remove("hidden");
+function pick(key) {
+  currentPic = key;
+  document.querySelectorAll(".pick-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.pic === key);
+  });
 
-  document.getElementById("gradeTitle").textContent =
-    "Welcome to Grade " + grade + "!";
+  const p = pictures[key];
+  document.getElementById("studioTitle").textContent = p.emoji + " " + p.name;
+  document.getElementById("studioPill").textContent = "8 rows · 4 + 4 squares";
 
-  document.getElementById("gradeDescription").textContent =
-    grade === 2
-      ? "Your mission: count, compare and spot patterns — then paint what you found."
-      : "Your mission: calculate ratios, extend sequences and prove the proportion — then paint it.";
+  const list = document.getElementById("stepList");
+  list.innerHTML = "";
+  p.steps.forEach((step) => {
+    const li = document.createElement("li");
+    li.textContent = step;
+    list.appendChild(li);
+  });
 
-  renderDays();
-  renderLesson();
-  updateProgress();
+  document.getElementById("boardWrap").style.setProperty("--cell", p.color);
+  buildBoard();
+  clearBoard();
 }
 
-function goHome() {
-  document.getElementById("classroom").classList.add("hidden");
-  document.getElementById("home").classList.remove("hidden");
+function buildBoard() {
+  const left = document.getElementById("leftHalf");
+  const right = document.getElementById("rightHalf");
+  left.innerHTML = "";
+  right.innerHTML = "";
+
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cell";
+      b.dataset.r = r;
+      b.dataset.c = c;
+      b.setAttribute("aria-label", "Row " + (r + 1) + ", square " + (c + 1) + ", you draw here");
+      b.onclick = () => tap(r, c);
+      left.appendChild(b);
+    }
+  }
+
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cell";
+      b.dataset.r = r;
+      b.dataset.c = c;
+      b.setAttribute("aria-label", "Row " + (r + 1) + ", mirror square " + (c + 1));
+      b.onclick = () => tap(r, COLS - 1 - c);
+      right.appendChild(b);
+    }
+  }
+
+  paint();
 }
 
-function renderDays() {
-  const container = document.getElementById("dayButtons");
-  container.innerHTML = "";
+function tap(r, c) {
+  filled[idx(r, c)] = !filled[idx(r, c)];
+  paint();
+}
 
-  lessons[currentGrade].forEach((lesson, index) => {
-    const button = document.createElement("button");
-    button.className = "day-button" +
-      (index === currentDay ? " active" : "");
+function paint() {
+  const leftCells = document.querySelectorAll("#leftHalf .cell");
+  const rightCells = document.querySelectorAll("#rightHalf .cell");
+  const grid = thisPic().grid;
+  let count = 0;
 
-    button.textContent = "Day " + (index + 1);
-    button.onclick = () => {
-      currentDay = index;
-      renderDays();
-      renderLesson();
-    };
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const on = filled[idx(r, c)];
+      const cell = leftCells[r * COLS + c];
+      cell.classList.toggle("on", on);
+      cell.classList.toggle("hint", hintOn && grid[r][c] === "#");
+      if (on) count++;
+    }
+  }
 
-    container.appendChild(button);
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      rightCells[r * COLS + c].classList.toggle("on", filled[idx(r, COLS - 1 - c)]);
+    }
+  }
+
+  document.getElementById("leftCount").textContent = count + (count === 1 ? " square" : " squares");
+  document.getElementById("rightCount").textContent = count + (count === 1 ? " square" : " squares");
+
+  const status = document.getElementById("status");
+  if (isPictureDone()) {
+    status.classList.add("win");
+    status.textContent = "🎉 You did it! Both sides look the same. Pick another picture!";
+  } else {
+    status.classList.remove("win");
+    if (count === 0) {
+      status.textContent = "Tap a square on the left to start!";
+    } else if (hintOn) {
+      status.textContent = "The dashed squares show the picture. Tap them to fill them in!";
+    } else {
+      status.textContent = "You drew " + count + (count === 1 ? " square" : " squares") + ". The right side copied you! Keep going.";
+    }
+  }
+}
+
+function isPictureDone() {
+  const grid = thisPic().grid;
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      if (grid[r][c] === "#" && !filled[idx(r, c)]) return false;
+    }
+  }
+  return true;
+}
+
+function toggleHint() {
+  hintOn = !hintOn;
+  document.getElementById("hintBtn").textContent = hintOn ? "🙈 Hide the picture" : "👀 Show the picture";
+  paint();
+}
+
+function clearBoard() {
+  filled.fill(false);
+  hintOn = false;
+  document.getElementById("hintBtn").textContent = "👀 Show the picture";
+  paint();
+}
+
+/* ---------- Quiz ---------- */
+
+const questions = [
+  {
+    q: "What is symmetry?",
+    a: ["Both sides look the same.", "Both sides look different.", "Only one side is drawn."],
+    ok: 0
+  },
+  {
+    q: "Where is the mirror line?",
+    a: ["On the far left.", "In the middle.", "At the bottom."],
+    ok: 1
+  },
+  {
+    q: "You tap a square on the left. What happens on the right?",
+    a: ["The same square copies.", "Nothing happens.", "It turns into a circle."],
+    ok: 0
+  },
+  {
+    q: "How many equal halves make one whole?",
+    a: ["1", "2", "4"],
+    ok: 1
+  },
+  {
+    q: "Which one is the same on both sides?",
+    a: ["🦋 Butterfly", "🥾 Boot", "🍌 Banana"],
+    ok: 0
+  }
+];
+
+let answered = new Array(questions.length).fill(false);
+let quizScore = 0;
+
+function renderQuiz() {
+  const box = document.getElementById("quizList");
+  box.innerHTML = "";
+
+  questions.forEach((item, qi) => {
+    const card = document.createElement("div");
+    card.className = "q";
+
+    const text = document.createElement("p");
+    text.className = "q-text";
+    text.textContent = (qi + 1) + ". " + item.q;
+    card.appendChild(text);
+
+    const row = document.createElement("div");
+    row.className = "answers";
+
+    item.a.forEach((label, ai) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ans";
+      b.textContent = label;
+      b.onclick = () => answerQuiz(qi, ai, b, row);
+      row.appendChild(b);
+    });
+
+    card.appendChild(row);
+    box.appendChild(card);
   });
 }
 
-function completionKey() {
-  return "golden-academy-grade-" + currentGrade;
-}
+function answerQuiz(qi, ai, btn, row) {
+  if (answered[qi]) return;
+  answered[qi] = true;
 
-function getCompleted() {
-  try {
-    return JSON.parse(localStorage.getItem(completionKey())) || [];
-  } catch {
-    return [];
-  }
-}
-
-function toggleComplete() {
-  const completed = getCompleted();
-
-  if (!completed.includes(currentDay)) {
-    completed.push(currentDay);
+  if (ai === questions[qi].ok) {
+    quizScore++;
+    btn.classList.add("correct");
   } else {
-    const index = completed.indexOf(currentDay);
-    completed.splice(index, 1);
+    btn.classList.add("wrong");
+    row.children[questions[qi].ok].classList.add("correct");
   }
 
-  localStorage.setItem(completionKey(), JSON.stringify(completed));
-  renderLesson();
-  updateProgress();
-  renderDays();
+  Array.from(row.children).forEach((b) => {
+    b.disabled = true;
+    if (!b.classList.contains("correct") && !b.classList.contains("wrong")) b.classList.add("silent");
+  });
+
+  updateQuizScore();
 }
 
-function updateProgress() {
-  const completed = getCompleted();
-  const percent = completed.length * 25;
+function updateQuizScore() {
+  const done = answered.filter(Boolean).length;
+  const el = document.getElementById("quizScore");
+  el.textContent = "Score: " + quizScore + " of " + questions.length;
 
-  document.getElementById("progressText").textContent =
-    completed.length + " of 4 missions completed";
+  const old = document.getElementById("quizRetry");
+  if (old) old.remove();
 
-  document.getElementById("progressFill").style.width = percent + "%";
+  if (done === questions.length) {
+    el.textContent = "You got " + quizScore + " of " + questions.length + "! 🎉";
+    const again = document.createElement("button");
+    again.type = "button";
+    again.id = "quizRetry";
+    again.className = "btn ghost";
+    again.style.marginTop = "12px";
+    again.textContent = "🔁 Play again";
+    again.onclick = retryQuiz;
+    el.insertAdjacentElement("afterend", again);
+  }
 }
 
-function trim(n) {
-  return String(Number(n.toFixed(3)));
+function retryQuiz() {
+  answered = new Array(questions.length).fill(false);
+  quizScore = 0;
+  renderQuiz();
+  updateQuizScore();
 }
 
-function ratioMessage(big, small) {
-  const r = big / small;
-  const gap = Math.abs(r - PHI);
-  let verdict = "";
-  if (gap < 0.05) verdict = " — very close to φ!";
-  else if (gap < 0.2) verdict = " — getting close to φ.";
-  return trim(big) + " ÷ " + trim(small) + " = " + trim(r) +
-    " · " + trim(gap) + " away from φ" + verdict;
+/* ---------- Matching game ---------- */
+
+const pairs = [
+  { id: "sym", word: "Symmetry", meaning: "Both sides look the same." },
+  { id: "mir", word: "Mirror line", meaning: "The line in the middle." },
+  { id: "ref", word: "Reflection", meaning: "A copy that is flipped." },
+  { id: "hal", word: "Half", meaning: "One of two equal parts." }
+];
+
+let selWord = null;
+let selMean = null;
+let matched = 0;
+let matchLocked = false;
+
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i];
+    a[i] = a[j];
+    a[j] = t;
+  }
+  return a;
 }
 
-function checkRatio() {
-  const bigEl = document.getElementById("ratioBig");
-  const smallEl = document.getElementById("ratioSmall");
-  const out = document.getElementById("ratioOut");
-  if (!bigEl || !smallEl || !out) return;
+function renderMatch() {
+  const wordBox = document.getElementById("matchWords");
+  const meanBox = document.getElementById("matchMeans");
+  wordBox.innerHTML = "";
+  meanBox.innerHTML = "";
 
-  const big = parseFloat(bigEl.value);
-  const small = parseFloat(smallEl.value);
+  shuffle(pairs).forEach((p) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "match-item";
+    b.dataset.id = p.id;
+    b.textContent = p.word;
+    b.onclick = () => selectItem("word", b);
+    wordBox.appendChild(b);
+  });
 
-  if (!isFinite(big) || !isFinite(small) || big <= 0 || small <= 0) {
-    out.textContent = "Enter two measurements greater than 0.";
-    out.classList.add("bad");
+  shuffle(pairs).forEach((p) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "match-item";
+    b.dataset.id = p.id;
+    b.textContent = p.meaning;
+    b.onclick = () => selectItem("mean", b);
+    meanBox.appendChild(b);
+  });
+}
+
+function selectItem(side, btn) {
+  if (matchLocked || btn.classList.contains("done")) return;
+
+  if (side === "word") {
+    if (selWord === btn) {
+      btn.classList.remove("sel");
+      selWord = null;
+      return;
+    }
+    if (selWord) selWord.classList.remove("sel");
+    selWord = btn;
+  } else {
+    if (selMean === btn) {
+      btn.classList.remove("sel");
+      selMean = null;
+      return;
+    }
+    if (selMean) selMean.classList.remove("sel");
+    selMean = btn;
+  }
+
+  btn.classList.add("sel");
+
+  if (selWord && selMean) checkPair();
+}
+
+function checkPair() {
+  const w = selWord;
+  const m = selMean;
+
+  if (w.dataset.id === m.dataset.id) {
+    [w, m].forEach((b) => {
+      b.classList.remove("sel");
+      b.classList.add("done");
+      b.disabled = true;
+    });
+    selWord = null;
+    selMean = null;
+    matched++;
+    updateMatchStatus();
+
+    if (matched === pairs.length) {
+      const bar = document.getElementById("matchStatus");
+      if (!document.getElementById("matchRetry")) {
+        const again = document.createElement("button");
+        again.type = "button";
+        again.id = "matchRetry";
+        again.className = "btn ghost";
+        again.textContent = "🔁 Play again";
+        again.onclick = retryMatch;
+        bar.insertAdjacentElement("afterend", again);
+      }
+    }
     return;
   }
 
-  ratioBig = big;
-  ratioSmall = small;
-  out.textContent = ratioMessage(big, small);
-  out.classList.remove("bad");
+  matchLocked = true;
+  w.classList.add("bad");
+  m.classList.add("bad");
+  document.getElementById("matchStatus").textContent = "Not a match. Try again! 🙂";
+
+  setTimeout(() => {
+    [w, m].forEach((b) => b.classList.remove("bad", "sel"));
+    selWord = null;
+    selMean = null;
+    matchLocked = false;
+    updateMatchStatus();
+  }, 600);
 }
 
-function fibRatioText() {
-  if (fib.length < 2) return "Ratio of the last two: –";
-  const a = fib[fib.length - 2];
-  const b = fib[fib.length - 1];
-  return b + " ÷ " + a + " = " + trim(b / a);
-}
-
-function nextFib() {
-  if (fib.length >= FIB_LIMIT) return;
-  fib.push(fib[fib.length - 1] + fib[fib.length - 2]);
-
-  const seq = document.getElementById("fibSeq");
-  const out = document.getElementById("fibOut");
-  const btn = document.getElementById("fibNext");
-  if (seq) seq.textContent = fib.join(", ");
-  if (out) out.textContent = fibRatioText();
-  if (btn && fib.length >= FIB_LIMIT) btn.disabled = true;
-}
-
-function resetFib() {
-  fib = [1, 1];
-
-  const seq = document.getElementById("fibSeq");
-  const out = document.getElementById("fibOut");
-  const btn = document.getElementById("fibNext");
-  if (seq) seq.textContent = fib.join(", ");
-  if (out) out.textContent = fibRatioText();
-  if (btn) btn.disabled = false;
-}
-
-function drawSpiral() {
-  const svg = document.getElementById("spiralSvg");
-  if (!svg) return;
-
-  const phi = (1 + Math.sqrt(5)) / 2;
-  const b = Math.log(phi) / (Math.PI / 2);
-  const points = [];
-
-  for (let i = 0; i <= 240; i++) {
-    const t = (i / 240) * Math.PI * 4;
-    const r = 2 * Math.exp(b * t);
-    points.push([r * Math.cos(t), r * Math.sin(t)]);
+function updateMatchStatus() {
+  const bar = document.getElementById("matchStatus");
+  if (matched === pairs.length) {
+    bar.classList.add("win");
+    bar.textContent = "🎉 All 4 pairs matched! You know your words!";
+  } else {
+    bar.classList.remove("win");
+    bar.textContent = matched + " of " + pairs.length + " pairs matched.";
   }
-
-  const xs = points.map((p) => p[0]);
-  const ys = points.map((p) => p[1]);
-  const minX = Math.min.apply(null, xs);
-  const maxX = Math.max.apply(null, xs);
-  const minY = Math.min.apply(null, ys);
-  const maxY = Math.max.apply(null, ys);
-  const pad = 6;
-
-  svg.setAttribute("viewBox",
-    (minX - pad).toFixed(1) + " " + (minY - pad).toFixed(1) + " " +
-    (maxX - minX + pad * 2).toFixed(1) + " " +
-    (maxY - minY + pad * 2).toFixed(1));
-
-  const d = points.map((p, i) =>
-    (i === 0 ? "M" : "L") + p[0].toFixed(1) + " " + p[1].toFixed(1)
-  ).join(" ");
-
-  svg.innerHTML =
-    '<path d="' + d + '" fill="none" stroke="#2563eb" ' +
-    'stroke-width="1.4" stroke-linecap="round"/>' +
-    '<circle cx="0" cy="0" r="1.8" fill="#f5c45e" stroke="#101c3d" stroke-width="0.7"/>';
 }
 
-function renderLesson() {
-  const lesson = lessons[currentGrade][currentDay];
-  const completed = getCompleted().includes(currentDay);
-  const content = document.getElementById("lessonContent");
-
-  content.innerHTML = `
-    <div class="lesson-heading">
-      <span class="step-label">Mission ${currentDay + 1} of 4</span>
-      <h2>${lesson.title}</h2>
-      <p><strong>Theme:</strong> ${lesson.theme}</p>
-      <p><strong>Learning objective:</strong> ${lesson.objective}</p>
-      <p><strong>Duration:</strong> 60 minutes</p>
-      <span class="formula-chip">Key maths: ${lesson.formula}</span>
-    </div>
-
-    <div class="panel">
-      <h3>Today's Lesson Schedule</h3>
-      <div class="time-grid">
-        <div class="time-item math-time"><strong>20 MINUTES</strong>Maths lab: explore and calculate</div>
-        <div class="time-item"><strong>10 MINUTES</strong>Reading and discussion</div>
-        <div class="time-item"><strong>10 MINUTES</strong>Writing and recording</div>
-        <div class="time-item"><strong>15 MINUTES</strong>Art studio: apply the maths</div>
-        <div class="time-item"><strong>5 MINUTES</strong>Sharing and reflection</div>
-      </div>
-    </div>
-
-    <div class="math-panel">
-      <span class="step-label">Step 1 · Maths lab</span>
-      <h3>🔢 Maths Discovery</h3>
-      <p>${lesson.maths}</p>
-
-      <div class="math-grid">
-        <div class="tool">
-          <h4>Ratio checker</h4>
-          <p class="tool-hint">Divide a big measurement by a small one, then compare with φ = 1.618.</p>
-          <div class="tool-row">
-            <label>Big
-              <input type="number" id="ratioBig" value="${trim(ratioBig)}" min="0" step="0.1">
-            </label>
-            <label>Small
-              <input type="number" id="ratioSmall" value="${trim(ratioSmall)}" min="0" step="0.1">
-            </label>
-            <button class="tool-btn" onclick="checkRatio()">÷</button>
-          </div>
-          <p class="tool-out" id="ratioOut">${ratioMessage(ratioBig, ratioSmall)}</p>
-        </div>
-
-        <div class="tool">
-          <h4>Fibonacci lab</h4>
-          <p class="tool-hint">Each number is the sum of the two before it.</p>
-          <p class="seq" id="fibSeq">${fib.join(", ")}</p>
-          <p class="tool-out" id="fibOut">${fibRatioText()}</p>
-          <div class="tool-row">
-            <button class="tool-btn" id="fibNext" onclick="nextFib()"${fib.length >= FIB_LIMIT ? " disabled" : ""}>+ Add number</button>
-            <button class="tool-btn ghost" onclick="resetFib()">Reset</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="tool" style="margin-top:12px">
-        <h4>Golden spiral</h4>
-        <p class="tool-hint">r = φ<sup>(2θ ÷ π)</sup> — every quarter turn, the spiral grows by φ.</p>
-        <div class="spiral-wrap">
-          <svg id="spiralSvg" viewBox="0 0 100 100" role="img" aria-label="Golden spiral curve"></svg>
-        </div>
-        <p class="spiral-caption">Pole at the centre · radius × φ every quarter turn</p>
-      </div>
-    </div>
-
-    <div class="activity">
-      <span class="step-label">Step 2 · Reading</span>
-      <h3>📖 Reading Adventure</h3>
-      <div class="reading">${lesson.reading}</div>
-    </div>
-
-    <div class="activity">
-      <span class="step-label">Step 3 · Writing</span>
-      <h3>✏️ Writing Challenge</h3>
-      <p>${lesson.writing}</p>
-      <textarea class="reflection" id="writingAnswer"
-        placeholder="Write your ideas here..."></textarea>
-    </div>
-
-    <div class="art-card">
-      <span class="art-tag">Step 4 · Art studio · apply the maths</span>
-      <h3>🎨 ${lesson.artTitle}</h3>
-      <p>${lesson.art}</p>
-
-      <h4>Your art steps:</h4>
-      <div class="checklist">
-        ${lesson.steps.map((step) => `
-          <label>
-            <input type="checkbox">
-            ${step}
-          </label>
-        `).join("")}
-      </div>
-
-      <div class="materials">
-        <strong>🖌️ Supplies:</strong><br>
-        ${lesson.supplies}
-      </div>
-    </div>
-
-    <div class="activity">
-      <span class="step-label">Step 5 · Reflection</span>
-      <h3>⭐ Reflection</h3>
-      <p>${lesson.reflection}</p>
-      <textarea class="reflection"
-        placeholder="My reflection..."></textarea>
-    </div>
-
-    <button class="primary-button" onclick="toggleComplete()">
-      ${completed ? "✓ Mission Completed — Mark Incomplete" : "Mark Mission as Completed"}
-    </button>
-  `;
-
-  drawSpiral();
+function retryMatch() {
+  matched = 0;
+  selWord = null;
+  selMean = null;
+  matchLocked = false;
+  const old = document.getElementById("matchRetry");
+  if (old) old.remove();
+  renderMatch();
+  updateMatchStatus();
 }
+
+/* ---------- Start ---------- */
+
+pick("tree");
+renderQuiz();
+updateQuizScore();
+renderMatch();
+updateMatchStatus();
 </script>
 </body>
 </html>
