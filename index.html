@@ -472,6 +472,124 @@ footer {
   font-size: .88rem;
 }
 
+.scale-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr);
+  gap: 18px;
+  align-items: center;
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid #e1eafb;
+  border-radius: 14px;
+  background: #f6f9ff;
+}
+
+.grid-figure {
+  margin: 0;
+  text-align: center;
+}
+
+.grid-figure svg {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #cfdcf2;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.grid-figure.big svg { max-width: 360px; }
+
+.grid-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.scale-arrow {
+  color: var(--blue);
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.scale-arrow b {
+  display: block;
+  font-size: 1.65rem;
+}
+
+.scale-arrow span {
+  display: block;
+  max-width: 112px;
+  margin: 5px auto 0;
+  color: var(--muted);
+  font-size: .72rem;
+  line-height: 1.3;
+}
+
+.face-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.face-board {
+  overflow: hidden;
+  border: 6px solid #c08a4e;
+  border-radius: 16px;
+  background: #e3b77f;
+  box-shadow: 0 10px 24px rgba(90, 56, 20, .16);
+}
+
+.face-board svg { display: block; width: 100%; height: auto; }
+
+.face-board .guide-layer { transition: opacity .2s ease; }
+
+.face-board.guide-off .guide-layer { opacity: 0; }
+
+.face-copy .note { margin: 0 0 14px; }
+
+.face-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.face-legend span {
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.face-legend strong {
+  display: block;
+  color: var(--navy);
+  font-size: .85rem;
+}
+
+.ghost-button {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ghost-button:hover { background: var(--blue-soft); }
+
 @media (max-width: 760px) {
   html { font-size: 17px; }
   .masthead { padding: 24px 0 20px; }
@@ -481,8 +599,11 @@ footer {
   .day-tab small { display: none; }
   .block { padding: 20px 17px; border-radius: 14px; }
   .day-hero { padding: 24px 20px; }
-  .pair, .lesson-grid, .paint-grid, .options { grid-template-columns: 1fr; }
+  .pair, .lesson-grid, .paint-grid, .options, .scale-demo, .face-wrap { grid-template-columns: 1fr; }
   .reading p { font-size: 1.04rem; }
+  .scale-arrow b { font-size: 1.3rem; }
+  .scale-arrow span { max-width: none; }
+  .face-board { max-width: 420px; margin: 0 auto; }
 }
 
 @media print {
@@ -561,6 +682,40 @@ const DAYS = [
         { t: `Compare`, d: `The long strip is a little more than one and a half times the short strip. That is about 1.6 to 1.` },
         { t: `Say it`, d: `This is the Golden Ratio. It is a helpful guide for art and design.` }
       ]
+    },
+    scale: {
+      title: `Scale the tree bigger`,
+      shape: `tree`,
+      pattern: [
+        `..#..`,
+        `.###.`,
+        `.###.`,
+        `#####`,
+        `..#..`
+      ],
+      intro: `Here is the small tree we give you. It fits in a 5 by 5 grid. Copy it into the big 10 by 10 grid. Every small square becomes 2 squares, so the tree keeps the same shape.`,
+      g2: {
+        title: `Copy it square by square`,
+        tag: `Grid paper · pencil · 10 minutes`,
+        steps: [
+          `Look at the small tree. Count 5 squares across and 5 squares down.`,
+          `Take the big grid. Start at the top left and copy one row at a time.`,
+          `For every small square you see, colour 2 squares across and 2 down.`,
+          `Colour the big tree green and add a star on top.`
+        ],
+        note: `Your tree is twice as big, but it is the same shape. That is proportion.`
+      },
+      g4: {
+        title: `Use the scale factor`,
+        tag: `Grid paper · ruler · 10 minutes`,
+        steps: [
+          `The small tree is 5 squares tall and 5 wide. The big grid is 10 by 10.`,
+          `Each side doubles: 5 × 2 = 10. The scale factor is 2.`,
+          `Copy the tree square by square, then check the outline with a ruler.`,
+          `Measure your tree. Is it twice as tall and twice as wide? Write 10 ÷ 5 = 2.`
+        ],
+        note: `The size changes, but the proportion stays the same.`
+      }
     },
     activity: {
       g2: {
@@ -653,6 +808,41 @@ const DAYS = [
         { t: `Mark the eyes`, d: `The eyes go halfway down the oval, at 4 of 8.` },
         { t: `Mark the nose and mouth`, d: `The nose goes at 6. The mouth goes at 7. Check that both sides match.` }
       ]
+    },
+    face: true,
+    scale: {
+      title: `Scale the present bigger`,
+      shape: `present`,
+      pattern: [
+        `..#..`,
+        `.#.#.`,
+        `#####`,
+        `##.##`,
+        `#####`
+      ],
+      intro: `Here is the small present we give you. It fits in a 5 by 5 grid. Copy it into the big 10 by 10 grid. Every small square becomes 2 squares, so the present keeps the same shape.`,
+      g2: {
+        title: `Copy it square by square`,
+        tag: `Grid paper · pencil · 10 minutes`,
+        steps: [
+          `Look at the small present. Count 5 squares across and 5 squares down.`,
+          `Take the big grid. Copy the box first, one row at a time.`,
+          `Copy the ribbon and the bow. Each small square becomes 2 squares.`,
+          `Colour the box one colour and the ribbon another.`
+        ],
+        note: `Your present is twice as big, but it is still a present shape.`
+      },
+      g4: {
+        title: `Use the scale factor`,
+        tag: `Grid paper · ruler · 10 minutes`,
+        steps: [
+          `The small present is 5 squares tall and 5 wide. The big grid is 10 by 10.`,
+          `Each side doubles: 5 × 2 = 10. The scale factor is 2.`,
+          `Copy the present square by square, then check the outline with a ruler.`,
+          `Measure the box and the ribbon. Write the scale factor and one sentence about proportion.`
+        ],
+        note: `Changing size does not change the shape when every side grows by the same factor.`
+      }
     },
     activity: {
       g2: {
@@ -856,6 +1046,135 @@ function lessonHTML(d) {
     </section>`;
 }
 
+function pixelGridSVG(pattern, cell, opts) {
+  const n = pattern.length;
+  const total = n * cell;
+  let shapes = '';
+  pattern.forEach(function (row, y) {
+    for (let x = 0; x < n; x++) {
+      if (row[x] === '#') {
+        shapes += `<rect x="${x * cell}" y="${y * cell}" width="${cell}" height="${cell}" fill="${opts.fill}"/>`;
+      }
+    }
+  });
+  let lines = '';
+  for (let i = 1; i < n; i++) {
+    lines += `<line x1="${i * cell}" y1="0" x2="${i * cell}" y2="${total}" stroke="${opts.grid}" stroke-width="1"/>`;
+    lines += `<line x1="0" y1="${i * cell}" x2="${total}" y2="${i * cell}" stroke="${opts.grid}" stroke-width="1"/>`;
+  }
+  return `
+    <svg viewBox="0 0 ${total} ${total}" role="img" aria-label="${esc(opts.label)}" shape-rendering="crispEdges">
+      <rect width="${total}" height="${total}" fill="#fff"/>
+      ${shapes}
+      ${lines}
+      <rect x=".5" y=".5" width="${total - 1}" height="${total - 1}" fill="none" stroke="${opts.grid}"/>
+    </svg>`;
+}
+
+function scaleHTML(d) {
+  const s = d.scale;
+  const small = s.pattern.length;
+  const big = small * 2;
+  const fill = s.shape === 'tree' ? '#15803d' : '#b91c1c';
+  const grid = '#9db3d6';
+  const empty = [];
+  for (let i = 0; i < big; i++) empty.push('.'.repeat(big));
+  return `
+    <section class="block">
+      <p class="block-label">Maths studio · both grades</p>
+      <h2>${esc(s.title)}</h2>
+      <p class="sub">${esc(s.intro)}</p>
+      <div class="scale-demo">
+        <figure class="grid-figure">
+          ${pixelGridSVG(s.pattern, 48, { fill: fill, grid: grid, label: 'Small ' + s.shape + ' on a 5 by 5 grid' })}
+          <figcaption>Here is the ${s.shape} we give you · ${small} × ${small} grid</figcaption>
+        </figure>
+        <div class="scale-arrow">
+          <b>×2</b>
+          <span>every square becomes 2 by 2</span>
+        </div>
+        <figure class="grid-figure big">
+          ${pixelGridSVG(empty, 34, { fill: fill, grid: grid, label: 'Empty ' + big + ' by ' + big + ' grid for the bigger ' + s.shape })}
+          <figcaption>Your paper · ${big} × ${big} grid</figcaption>
+        </figure>
+      </div>
+      ${pairCards(s)}
+    </section>`;
+}
+
+function faceGuideHTML() {
+  return `
+    <section class="block">
+      <p class="block-label">Golden face guide · both grades</p>
+      <h2>The golden face, step by step</h2>
+      <p class="sub">This is the same golden-face guide from our earlier lesson. Project it while the children draw. The oval is 8 parts tall and 5 parts wide. Dashed lines show the fold line and where the features go.</p>
+      <div class="face-wrap">
+        <div class="face-board" id="faceBoard">
+          <svg viewBox="0 0 360 440" role="img" aria-label="Golden face guide on a wooden board: an oval 8 parts tall and 5 wide, a fold line down the middle, eyes at 4, nose at 6 and mouth at 7.">
+            <defs>
+              <linearGradient id="faceWood" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e2b57c"/>
+                <stop offset="50%" stop-color="#d3a066"/>
+                <stop offset="100%" stop-color="#c08a4e"/>
+              </linearGradient>
+            </defs>
+            <rect width="360" height="440" fill="url(#faceWood)"/>
+            <ellipse cx="180" cy="220" rx="100" ry="160" fill="#f4d6b2" opacity=".82"/>
+            <ellipse cx="76" cy="228" rx="13" ry="26" fill="#f4d6b2" opacity=".82"/>
+            <ellipse cx="284" cy="228" rx="13" ry="26" fill="#f4d6b2" opacity=".82"/>
+            <g fill="none" stroke="#7a4518" stroke-width="3" stroke-linecap="round">
+              <path d="M124 220 Q143 207 162 220 Q143 233 124 220Z" fill="#fff" stroke-width="2.5"/>
+              <path d="M198 220 Q217 207 236 220 Q217 233 198 220Z" fill="#fff" stroke-width="2.5"/>
+              <path d="M180 252 L180 292 Q172 301 162 296"/>
+              <path d="M148 340 Q180 355 212 340" stroke="#a24b3b" stroke-width="4"/>
+            </g>
+            <g fill="#3b2411">
+              <circle cx="143" cy="220" r="5.5"/>
+              <circle cx="217" cy="220" r="5.5"/>
+            </g>
+            <g fill="none" stroke="#6b3410" stroke-linecap="round">
+              <path d="M122 198 Q143 188 164 198" stroke-width="2.6"/>
+              <path d="M196 198 Q217 188 238 198" stroke-width="2.6"/>
+            </g>
+            <g class="guide-layer" fill="none" stroke="#6b3410" stroke-linecap="round">
+              <line x1="180" y1="48" x2="180" y2="392" stroke-width="2" stroke-dasharray="8 7"/>
+              <ellipse cx="180" cy="220" rx="100" ry="160" stroke-width="2.5" stroke-dasharray="5 6"/>
+              <line x1="62" y1="220" x2="298" y2="220" stroke-width="2"/>
+              <line x1="92" y1="300" x2="268" y2="300" stroke-width="2"/>
+              <line x1="104" y1="340" x2="256" y2="340" stroke-width="2"/>
+              <line x1="288" y1="60" x2="296" y2="60" stroke-width="2"/>
+              <line x1="288" y1="100" x2="296" y2="100" stroke-width="2"/>
+              <line x1="288" y1="140" x2="296" y2="140" stroke-width="2"/>
+              <line x1="288" y1="180" x2="296" y2="180" stroke-width="2"/>
+              <line x1="288" y1="220" x2="296" y2="220" stroke-width="2"/>
+              <line x1="288" y1="260" x2="296" y2="260" stroke-width="2"/>
+              <line x1="288" y1="300" x2="296" y2="300" stroke-width="2"/>
+              <line x1="288" y1="340" x2="296" y2="340" stroke-width="2"/>
+              <line x1="288" y1="380" x2="296" y2="380" stroke-width="2"/>
+            </g>
+            <g class="guide-layer" fill="#4a2409" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">
+              <text x="8" y="215">eyes 4</text>
+              <text x="8" y="295">nose 6</text>
+              <text x="8" y="335">mouth 7</text>
+              <text x="286" y="46">8 tall</text>
+              <text x="150" y="42">5 wide</text>
+            </g>
+          </svg>
+        </div>
+        <div class="face-copy">
+          <div class="face-legend">
+            <span><strong>8 tall</strong>top to chin</span>
+            <span><strong>5 wide</strong>side to side</span>
+            <span><strong>Eyes at 4</strong>halfway down</span>
+            <span><strong>Nose at 6 · mouth at 7</strong>the last three parts</span>
+          </div>
+          <p class="note">Use this as a plan. Real faces are all different, and that is good. The guide helps both sides match.</p>
+          <button class="ghost-button" type="button" data-toggle-guides aria-pressed="true">Hide guides</button>
+        </div>
+      </div>
+    </section>`;
+}
+
 function activityHTML(d) {
   return `
     <section class="block">
@@ -929,6 +1248,12 @@ function renderDay() {
   if (d.reading) {
     html += readingHTML(d) + wordHTML(d) + lessonHTML(d);
   }
+  if (d.face) {
+    html += faceGuideHTML();
+  }
+  if (d.scale) {
+    html += scaleHTML(d);
+  }
   if (d.paint) {
     html += paintHTML(d);
   }
@@ -960,6 +1285,15 @@ tabs.forEach(function (tab, index) {
 });
 
 view.addEventListener('click', function (event) {
+  const toggle = event.target.closest('[data-toggle-guides]');
+  if (toggle) {
+    const board = view.querySelector('#faceBoard');
+    if (!board) return;
+    const hidden = board.classList.toggle('guide-off');
+    toggle.setAttribute('aria-pressed', hidden ? 'false' : 'true');
+    toggle.textContent = hidden ? 'Show guides' : 'Hide guides';
+    return;
+  }
   const option = event.target.closest('.opt');
   if (!option) return;
   const card = option.closest('.q-card');
