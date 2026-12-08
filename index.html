@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLAST Golden Ratio · Teach-Along Lessons</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%2314265c'%3E%CF%86%3C/text%3E%3C/svg%3E">
+<title>BLAST Golden Ratio · Three Simple Lessons</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314265c'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='26' font-weight='bold' text-anchor='middle' fill='%23f4c45e'%3EGR%3C/text%3E%3C/svg%3E">
 <style>
 :root {
   --navy: #14265c;
@@ -13,2006 +13,970 @@
   --blue-soft: #e8f0ff;
   --purple: #6d28d9;
   --purple-soft: #f1eafe;
-  --gold: #f5c45e;
-  --gold-dark: #9a6a08;
-  --gold-soft: #fff6df;
-  --cream: #fbf7ec;
-  --paper: #ffffff;
-  --ink: #1f2a44;
-  --muted: #5b6b85;
-  --line: #dbe4f2;
+  --gold: #f4c45e;
+  --gold-soft: #fff7e2;
   --green: #15803d;
   --green-soft: #e9f8ee;
   --red: #b91c1c;
   --red-soft: #fdecec;
-  --shadow: 0 8px 30px rgba(20, 38, 92, .08);
+  --ink: #1f2a44;
+  --muted: #5b6b85;
+  --line: #dbe4f2;
+  --cream: #fbf7ec;
+  --paper: #ffffff;
 }
 
 * { box-sizing: border-box; }
-html { font-size: 17px; scroll-behavior: smooth; }
-html.big-type { font-size: 19px; }
+
+html { font-size: 18px; scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   background: var(--cream);
   color: var(--ink);
   line-height: 1.55;
 }
 
 button { font: inherit; }
-button, summary, label { -webkit-tap-highlight-color: transparent; }
-button:focus-visible, summary:focus-visible, a:focus-visible {
-  outline: 3px solid var(--gold-dark);
-  outline-offset: 3px;
-}
-
-.hidden { display: none !important; }
 
 .wrap {
-  width: min(1160px, 94%);
+  width: min(1180px, 94%);
   margin: 0 auto;
 }
 
-/* ---------- masthead ---------- */
-
 .masthead {
-  background:
-    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
-    linear-gradient(135deg, #0f1d49, var(--navy) 55%, #1e3a8a);
-  background-size: 32px 32px, 32px 32px, auto;
+  background: linear-gradient(135deg, var(--navy) 0%, #1d3a86 100%);
   color: #fff;
-  border-bottom: 5px solid var(--gold);
-  padding: 22px 0 26px;
+  padding: 30px 0 26px;
+  text-align: center;
 }
 
-.masthead-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-.brand { display: flex; align-items: center; gap: 16px; }
-
-.phi-badge {
-  width: 66px;
-  height: 66px;
-  border-radius: 18px;
-  display: grid;
-  place-items: center;
-  background: var(--gold);
-  color: var(--navy);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 42px;
-  font-weight: 700;
-  line-height: 1;
-  flex: 0 0 auto;
-}
-
-.kicker {
-  margin: 0 0 2px;
-  color: #c7d6ff;
-  font-size: .78rem;
-  letter-spacing: .16em;
+.masthead .brand {
+  font-size: .76rem;
+  letter-spacing: .14em;
   text-transform: uppercase;
+  color: #c7d5f5;
   font-weight: 700;
 }
 
 .masthead h1 {
-  margin: 0;
-  font-size: clamp(26px, 4.2vw, 42px);
-  letter-spacing: .06em;
+  margin: 5px 0 6px;
+  font-size: clamp(36px, 6vw, 58px);
+  letter-spacing: .07em;
   line-height: 1.05;
 }
 
-.tagline {
+.masthead .tagline {
   margin: 0;
-  color: #dbe7ff;
-  font-size: .95rem;
-  max-width: 310px;
-  text-align: right;
+  color: #e4ebfa;
+  font-size: 1.02rem;
 }
 
-/* ---------- shared panels and buttons ---------- */
+.day-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, .97);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(20, 38, 92, .07);
+}
 
-.panel {
+.day-tab {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #eef3fc;
+  color: var(--navy);
+  padding: 10px 12px;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.day-tab small {
+  display: block;
+  margin-top: 2px;
+  font-size: .73rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.day-tab:hover { background: #e2ebfb; }
+
+.day-tab.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.day-tab.active small { color: #d7e2fb; }
+
+main.wrap { padding: 26px 0 10px; }
+
+.block {
   background: var(--paper);
-  border-radius: 22px;
-  box-shadow: var(--shadow);
-  padding: clamp(22px, 3.2vw, 38px);
-  margin: 22px 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 26px rgba(20, 38, 92, .06);
 }
 
-.eyebrow {
-  margin: 0 0 6px;
-  color: var(--gold-dark);
-  font-size: .8rem;
-  letter-spacing: .14em;
+.block-label {
+  margin: 0 0 4px;
+  font-size: .74rem;
+  letter-spacing: .13em;
   text-transform: uppercase;
   font-weight: 800;
+  color: var(--blue);
 }
 
-h2, h3, h4 { color: var(--navy); line-height: 1.18; }
-h2 { font-size: clamp(26px, 3.4vw, 40px); margin: 0 0 12px; }
-h3 { font-size: clamp(21px, 2.2vw, 28px); margin: 0; }
-h4 { font-size: 1.05rem; margin: 0 0 8px; }
+.block h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3vw, 32px);
+  color: var(--navy);
+  line-height: 1.2;
+}
 
-.lede {
+.block .sub {
+  margin: -6px 0 18px;
   color: var(--muted);
-  font-size: clamp(17px, 1.55vw, 20px);
-  line-height: 1.65;
-  max-width: 850px;
-  margin: 0 0 24px;
-}
-
-.btn {
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 17px;
-  font-weight: 700;
-  cursor: pointer;
-  background: var(--blue-soft);
-  color: var(--navy);
-  transition: transform .15s ease, background .15s ease;
-}
-.btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--blue); color: #fff; }
-.btn-gold { background: var(--gold); color: var(--navy); }
-.btn-ghost { background: #fff; border: 1px solid var(--line); color: var(--navy); }
-.btn-small { padding: 9px 13px; font-size: .9rem; border-radius: 10px; }
-
-/* ---------- home ---------- */
-
-.home-hero {
-  background:
-    radial-gradient(circle at 88% 10%, rgba(37,99,235,.12), transparent 34%),
-    #fff;
-}
-
-.home-hero h2 { font-size: clamp(32px, 5vw, 56px); letter-spacing: -.02em; }
-
-.grade-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 10px;
-}
-
-.grade-card {
-  text-align: left;
-  border: 2px solid transparent;
-  border-radius: 18px;
-  padding: 24px;
-  cursor: pointer;
-  color: #fff;
-  min-height: 180px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform .16s ease, box-shadow .16s ease;
-}
-.grade-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(20,38,92,.18); }
-.grade-card.g2 { background: linear-gradient(140deg, #1d4ed8, #2563eb); }
-.grade-card.g4 { background: linear-gradient(140deg, #4c1d95, #6d28d9); }
-.grade-card .grade-num { font-size: 2.1rem; font-weight: 800; line-height: 1; }
-.grade-card .grade-name { display: block; font-size: 1.08rem; font-weight: 700; margin-top: 4px; }
-.grade-card p { margin: 12px 0 18px; color: rgba(255,255,255,.9); font-size: .98rem; line-height: 1.5; }
-.grade-card .go { font-weight: 800; color: #fff; }
-.grade-card .go::after { content: " →"; }
-
-.how h2 { margin-bottom: 6px; }
-.how p.hint { margin: 0 0 20px; color: var(--muted); }
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.step-card {
-  border: 1px solid var(--line);
-  background: #fbfdff;
-  border-radius: 14px;
-  padding: 16px;
-}
-.step-card .step-no {
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--gold);
-  color: var(--navy);
-  font-weight: 800;
-  margin-bottom: 9px;
-}
-.step-card strong { display: block; color: var(--navy); margin-bottom: 3px; }
-.step-card span:last-child { color: var(--muted); font-size: .9rem; }
-
-.teacher-note {
-  border-left: 5px solid var(--gold);
-  background: var(--gold-soft);
-  border-radius: 0 12px 12px 0;
-  padding: 14px 18px;
-  margin: 22px 0 0;
-  color: #513c0a;
   font-size: .96rem;
 }
 
-/* ---------- classroom toolbar ---------- */
-
-.classroom-sticky {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: rgba(251,247,236,.97);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid #eadfca;
-  padding: 10px 0 8px;
-  margin-bottom: 18px;
-}
-
-.lesson-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.lesson-bar .grade-label { margin-right: auto; }
-.grade-label strong { display: block; color: var(--navy); font-size: 1.05rem; line-height: 1.2; }
-.grade-label small { color: var(--muted); }
-.bar-actions { display: flex; gap: 8px; }
-
-.day-strip {
-  display: grid;
-  grid-template-columns: repeat(var(--days, 3), minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 10px;
-}
-.day-tab {
-  border: 2px solid #d6e1f3;
-  background: #fff;
-  border-radius: 12px;
-  padding: 9px 10px;
-  cursor: pointer;
-  color: var(--navy);
-  text-align: left;
-  min-width: 0;
-}
-.day-tab strong { display: block; font-size: .9rem; line-height: 1.2; }
-.day-tab span {
-  display: block;
-  font-size: .74rem;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-weight: 600;
-}
-.day-tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
-.day-tab.active span { color: #d7e3ff; }
-.day-tab.done::after { content: " ✓"; color: var(--green); font-weight: 900; }
-.day-tab.active.done::after { color: #86efac; }
-
-.progress-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 9px;
-  color: var(--muted);
-  font-size: .82rem;
-  font-weight: 700;
-}
-.progress-track {
-  height: 8px;
-  flex: 1;
-  background: #e3e9f4;
-  border-radius: 99px;
-  overflow: hidden;
-}
-.progress-fill { height: 100%; width: 0; background: var(--green); transition: width .3s ease; }
-
-/* ---------- lesson hero ---------- */
-
-.lesson-hero {
-  background:
-    radial-gradient(circle at 92% 0%, rgba(245,196,94,.22), transparent 28%),
-    linear-gradient(135deg, #0f1d49, var(--navy) 58%, #1e3a8a);
+.day-hero {
+  background: var(--navy);
   color: #fff;
-  border-radius: 24px;
-  padding: clamp(24px, 4vw, 48px);
-  margin-bottom: 20px;
-  box-shadow: var(--shadow);
+  border: none;
+  padding: 30px 32px;
 }
-.lesson-hero .lesson-kicker {
-  margin: 0 0 10px;
+
+.day-hero .kicker {
+  margin: 0;
   color: var(--gold);
-  font-size: .82rem;
-  letter-spacing: .15em;
-  text-transform: uppercase;
   font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-size: .8rem;
 }
-.lesson-hero h2 {
+
+.day-hero h2 {
   color: #fff;
-  font-size: clamp(30px, 4.4vw, 52px);
-  margin: 0 0 8px;
-  letter-spacing: -.02em;
+  font-size: clamp(30px, 4.5vw, 44px);
+  margin: 4px 0 10px;
 }
-.lesson-sub { color: #d7e3ff; margin: 0 0 22px; font-size: 1.02rem; }
+
+.day-hero p {
+  margin: 0;
+  max-width: 900px;
+  color: #e6edfb;
+  font-size: 1.12rem;
+}
 
 .big-idea {
-  background: rgba(255,255,255,.09);
+  margin-top: 18px;
+  padding: 14px 18px;
   border-left: 6px solid var(--gold);
-  border-radius: 0 14px 14px 0;
-  padding: 16px 20px;
-  font-size: clamp(19px, 2.3vw, 27px);
+  border-radius: 0 10px 10px 0;
+  background: rgba(255, 255, 255, .1);
   font-weight: 700;
-  line-height: 1.42;
 }
-.big-idea small {
-  display: block;
-  color: var(--gold);
-  font-size: .7em;
-  letter-spacing: .12em;
+
+.reading { border-left: 6px solid var(--gold); }
+
+.reading h3 {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3.4vw, 34px);
+  color: var(--navy);
+}
+
+.reading p {
+  margin: 0 0 13px;
+  font-size: 1.08rem;
+  line-height: 1.72;
+}
+
+.reading p:first-of-type { font-size: 1.14rem; }
+
+.reading .read-note {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--gold-soft);
+  font-size: .95rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--blue);
+  border-radius: 14px;
+  padding: 20px;
+  background: #fff;
+}
+
+.card.g4 { border-top-color: var(--purple); }
+
+.grade-chip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 11px;
+  background: var(--blue-soft);
+  color: #1746a2;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .04em;
   text-transform: uppercase;
+}
+
+.g4 .grade-chip {
+  background: var(--purple-soft);
+  color: #5b21b6;
+}
+
+.grade-name {
+  margin: 8px 0 0;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.card h3 {
+  margin: 8px 0 6px;
+  font-size: 1.18rem;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.tag {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: .76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.card ol, .card ul {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+
+.card li { margin: 7px 0; }
+
+.card .note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: .9rem;
+}
+.word-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 18px;
   margin-bottom: 4px;
 }
 
-.lesson-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-}
-.chip {
-  display: inline-block;
-  padding: 6px 11px;
-  border-radius: 99px;
-  background: rgba(255,255,255,.13);
-  border: 1px solid rgba(255,255,255,.2);
-  color: #fff;
-  font-size: .82rem;
-  font-weight: 700;
-}
-
-/* ---------- lesson blocks ---------- */
-
-.teach-block {
-  background: var(--paper);
-  border-radius: 20px;
-  box-shadow: var(--shadow);
-  padding: clamp(22px, 3.2vw, 38px);
-  margin: 18px 0;
-  border-top: 5px solid var(--blue);
-}
-.teach-block.gold-top { border-top-color: var(--gold); }
-.teach-block.green-top { border-top-color: var(--green); }
-.teach-block.purple-top { border-top-color: var(--purple); }
-
-.block-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 16px;
-}
-.block-num {
-  flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--blue);
-  color: #fff;
-  font-weight: 800;
-  font-size: 1.1rem;
-}
-.gold-top .block-num { background: var(--gold); color: var(--navy); }
-.green-top .block-num { background: var(--green); }
-.purple-top .block-num { background: var(--purple); }
-.block-title { flex: 1; min-width: 0; }
-.block-title h3 { margin: 0; }
-.block-title p { margin: 3px 0 0; color: var(--muted); font-size: .93rem; }
-.time-chip {
-  flex: 0 0 auto;
-  background: #f1f5fb;
-  border: 1px solid var(--line);
-  color: var(--navy);
-  border-radius: 99px;
-  padding: 5px 10px;
-  font-size: .78rem;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.prose p, .prose li { font-size: 1.06rem; line-height: 1.75; }
-.prose p { margin: 0 0 13px; }
-.prose p:last-child { margin-bottom: 0; }
-.prose strong { color: var(--navy); }
-
-/* reading + word of day */
-
-.reading-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(260px, .85fr);
-  gap: 26px;
-  align-items: start;
-}
-.reading-main h4 { color: var(--blue); }
-.reading-main .prose p { font-size: 1.08rem; }
-.talk-list { display: grid; gap: 8px; margin-top: 18px; }
-details.talk {
-  background: #f7faff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px 14px;
-}
-details.talk summary {
-  cursor: pointer;
-  font-weight: 700;
-  color: var(--navy);
-  list-style: none;
-}
-details.talk summary::-webkit-details-marker { display: none; }
-details.talk summary::before { content: "💬 "; }
-details.talk[open] summary { margin-bottom: 6px; }
-details.talk p { margin: 0; color: var(--muted); font-size: .95rem; }
-
-.word-card {
-  background: var(--gold-soft);
-  border: 2px solid var(--gold);
-  border-radius: 18px;
-  padding: 20px;
-}
-.word-card .word-label {
-  color: var(--gold-dark);
-  font-size: .72rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+.word-big {
+  margin: 8px 0 4px;
+  font-size: clamp(44px, 7vw, 70px);
   font-weight: 900;
-  margin: 0 0 4px;
-}
-.word-card .word {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(30px, 3.6vw, 44px);
-  line-height: 1.05;
+  line-height: 1;
   color: var(--navy);
-  font-weight: 700;
-  margin: 0;
+  letter-spacing: -.02em;
   overflow-wrap: anywhere;
 }
-.word-card .say { color: var(--gold-dark); font-weight: 700; margin: 4px 0 12px; font-size: .9rem; }
-.word-card .meaning { margin: 0 0 10px; font-size: 1rem; line-height: 1.55; }
+
+.word-say {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.word-card .meaning {
+  margin: 4px 0 10px;
+  font-size: 1.03rem;
+  color: var(--ink);
+}
+
 .word-card .example {
   margin: 0;
   padding: 10px 12px;
-  background: #fff;
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: .9rem;
-  line-height: 1.5;
-}
-.word-card .example strong { color: var(--navy); }
-
-/* teaching activity */
-
-.teach-intro {
-  background: var(--blue-soft);
-  border-radius: 12px;
-  padding: 13px 16px;
-  margin: 0 0 16px;
-  font-size: 1rem;
-}
-.teach-steps { display: grid; gap: 10px; }
-.teach-step {
-  display: grid;
-  grid-template-columns: 38px minmax(0, 1fr);
-  gap: 12px;
-  background: #fbfdff;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 13px 14px;
-}
-.teach-step .mini-num {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--navy);
-  color: #fff;
-  font-weight: 800;
-  font-size: .85rem;
-}
-.teach-step .do { margin: 0 0 6px; font-weight: 600; }
-.teach-step .say {
-  margin: 0;
-  border-left: 3px solid var(--gold);
-  padding-left: 10px;
-  color: var(--muted);
-  font-size: .94rem;
-  font-style: italic;
-}
-.teach-step .say strong { color: var(--navy); font-style: normal; }
-.materials {
-  margin: 16px 0 0;
-  padding: 11px 14px;
-  background: #f7f4ff;
-  border-radius: 10px;
-  font-size: .9rem;
-  color: #45336b;
-}
-
-/* notebook */
-
-.notebook-card {
-  border: 1px solid #d8dfeb;
-  border-radius: 16px;
-  padding: 20px;
-  background:
-    repeating-linear-gradient(#fff, #fff 30px, #e9eef7 31px);
-  box-shadow: inset 4px 0 0 #f0b9b9;
-}
-.notebook-card .write-this {
-  display: inline-block;
-  background: var(--navy);
-  color: #fff;
-  border-radius: 99px;
-  padding: 4px 10px;
-  font-size: .72rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  font-weight: 800;
-  margin-bottom: 10px;
-}
-.notebook-card .prompt {
-  font-size: clamp(18px, 2vw, 23px);
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.45;
-  margin: 0 0 14px;
-}
-.starters { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
-.starters li {
-  background: rgba(255,255,255,.88);
-  border: 1px dashed #c6d2e6;
   border-radius: 8px;
-  padding: 7px 10px;
-  font-size: .95rem;
-  color: var(--muted);
-}
-.starters li::before { content: "✎ "; color: var(--blue); }
-
-.pattern-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 14px 0;
-}
-.pattern-card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px;
-}
-.pattern-card .pattern-label { color: var(--muted); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
-.pattern-strip {
-  font-family: "SFMono-Regular", Consolas, monospace;
-  font-size: 1.25rem;
-  letter-spacing: .08em;
-  color: var(--navy);
-  margin: 8px 0;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-details.answer { margin-top: 6px; }
-details.answer summary { cursor: pointer; color: var(--blue); font-weight: 700; font-size: .82rem; }
-details.answer p { margin: 6px 0 0; font-size: .84rem; color: var(--muted); }
-
-/* art */
-
-.art-layout { display: grid; grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr); gap: 24px; align-items: start; }
-.art-brief {
-  background: var(--green-soft);
-  border: 1px solid #bfe6cb;
-  border-radius: 14px;
-  padding: 17px;
-}
-.art-brief .mode {
-  display: inline-block;
-  background: var(--green);
-  color: #fff;
-  border-radius: 99px;
-  padding: 3px 9px;
-  font-size: .72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .07em;
-  margin-bottom: 9px;
-}
-.art-brief p { margin: 0 0 10px; line-height: 1.6; }
-.art-brief .supplies { margin: 0; font-size: .88rem; color: #285c3a; }
-.art-steps { margin: 0; padding: 0; list-style: none; counter-reset: art; display: grid; gap: 7px; }
-.art-steps li {
-  counter-increment: art;
-  display: grid;
-  grid-template-columns: 26px minmax(0,1fr);
-  gap: 8px;
-  align-items: start;
-  font-size: .96rem;
-  line-height: 1.5;
-}
-.art-steps li::before {
-  content: counter(art);
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #d9f0e1;
-  color: #14532d;
-  font-weight: 800;
-  font-size: .76rem;
-}
-.fold-tip {
-  margin: 15px 0 0;
   background: var(--gold-soft);
-  border-left: 4px solid var(--gold);
-  border-radius: 0 9px 9px 0;
-  padding: 10px 13px;
-  font-size: .9rem;
-  color: #5a450d;
+  font-size: .93rem;
 }
 
-/* planner */
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
 
-.planner {
-  background: #f8fbff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+.step {
+  display: flex;
+  gap: 13px;
   padding: 15px;
-}
-.planner-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
-.planner-top .title { font-weight: 800; color: var(--navy); margin-right: auto; font-size: .93rem; }
-.pic-btn {
-  border: 2px solid #d5e0f1;
-  background: #fff;
-  color: var(--navy);
-  border-radius: 99px;
-  padding: 6px 11px;
-  font-weight: 700;
-  font-size: .82rem;
-  cursor: pointer;
-}
-.pic-btn.active { border-color: var(--green); background: var(--green-soft); }
-.planner-hint { margin: 0 0 10px; font-size: .82rem; color: var(--muted); line-height: 1.45; }
-.board-wrap { max-width: 560px; margin: 0 auto; }
-.board-labels {
-  display: grid;
-  grid-template-columns: 1fr 22px 1fr;
-  gap: 0 4px;
-  text-align: center;
-  font-size: .65rem;
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-.board {
-  display: grid;
-  grid-template-columns: 1fr 22px 1fr;
-  gap: 0 4px;
-  background: #fff;
-  border: 2px solid #ccd8eb;
   border-radius: 12px;
-  padding: 8px;
-  touch-action: manipulation;
+  background: #f6f9ff;
+  border: 1px solid #e1eafb;
 }
-.half { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.fold-col {
+
+.step-num {
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 800;
   display: grid;
   place-items: center;
-  border-left: 2px dashed #94a3b8;
-  border-right: 2px dashed #94a3b8;
-  color: #64748b;
-  font-size: .55rem;
-  font-weight: 800;
-  writing-mode: vertical-rl;
-  letter-spacing: .08em;
+  font-size: .9rem;
 }
-.cell {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 4px;
-  background: #eef3fb;
-  border: 1px solid #d8e2f2;
-  padding: 0;
-  cursor: pointer;
-  transition: background .1s ease;
-}
-.cell:hover { background: #dce8fb; }
-.cell.on { background: var(--paint, #16a34a); border-color: var(--paint, #16a34a); }
-.cell:disabled { cursor: default; }
-.cell:disabled:hover { background: #eef3fb; }
-.cell.on:disabled { background: var(--paint, #16a34a); }
-.planner-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.planner-status { margin: 9px 0 0; font-size: .84rem; font-weight: 700; color: var(--muted); min-height: 1.4em; }
-.planner-status.good { color: var(--green); }
-.planner-status.warn { color: #a16207; }
 
-/* golden-face board */
+.step p { margin: 0; }
+.step strong { color: var(--navy); }
 
-.famous-note {
-  margin: 18px 0 0;
-  background: var(--purple-soft);
-  border: 1px solid #ddd0f6;
-  border-radius: 14px;
-  padding: 15px 17px;
-  color: #40306b;
-  font-size: .95rem;
-  line-height: 1.6;
+.challenge-card {
+  background: var(--gold-soft);
+  border-color: #f0d99d;
+  border-top-color: var(--gold);
 }
-.famous-note strong { display: block; color: var(--purple); margin-bottom: 3px; }
 
-.face-planner {
-  margin-top: 16px;
-  background: #fffaf1;
+.challenge-card h3 { margin-top: 6px; }
+
+.challenge-line {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed #d9bc74;
+  font-size: .92rem;
+  color: #6b4d0b;
 }
-.face-board {
-  position: relative;
-  max-width: 430px;
-  margin: 0 auto;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 10px 24px rgba(90, 56, 20, .18);
-  border: 4px solid #b98045;
-  background: #d9a86c;
-}
-.face-board svg { display: block; width: 100%; height: auto; }
-.face-board .guide-layer { transition: opacity .2s ease; }
-.face-board.guide-off .guide-layer { opacity: 0; }
-.face-legend {
+
+.paint-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
-  margin: 12px auto 0;
-  max-width: 430px;
+  gap: 14px;
+  margin-top: 16px;
 }
-.face-legend span {
-  background: #fff;
+
+.paint-step {
+  padding: 16px;
+  border-radius: 12px;
+  background: #f6f9ff;
+  border: 1px solid #e1eafb;
+}
+
+.paint-step b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--blue);
+  font-size: .82rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.quiz { margin-top: 0; }
+
+.q-card {
   border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 7px 8px;
-  font-size: .78rem;
-  color: var(--muted);
-  text-align: center;
-  line-height: 1.35;
-}
-.face-legend strong { display: block; color: var(--navy); font-size: .84rem; }
-.face-planner .planner-tools { justify-content: center; }
-.face-planner .planner-hint { text-align: center; }
-
-@media (max-width: 650px) {
-  .face-legend { grid-template-columns: 1fr; }
-}
-
-.gallery-note {
-  background: var(--purple-soft);
   border-radius: 14px;
   padding: 18px;
-  border: 1px solid #ddd0f6;
-}
-.gallery-note h4 { color: var(--purple); }
-.gallery-note ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.7; }
-
-/* games */
-
-.game-grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 22px; align-items: start; }
-.game-panel { background: #fbfdff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-.game-panel h4 { margin-bottom: 10px; }
-.qcard { border-bottom: 1px solid #e6edf8; padding: 12px 0; }
-.qcard:first-of-type { padding-top: 0; }
-.qcard:last-child { border-bottom: 0; padding-bottom: 0; }
-.qcard .q { margin: 0 0 8px; font-weight: 700; color: var(--navy); line-height: 1.45; }
-.answers { display: flex; flex-wrap: wrap; gap: 7px; }
-.ans {
-  border: 1px solid #cdd9ea;
+  margin-top: 14px;
   background: #fff;
-  color: var(--ink);
-  border-radius: 9px;
-  padding: 7px 10px;
-  font-size: .86rem;
-  cursor: pointer;
-  text-align: left;
 }
-.ans:hover { background: #f1f6ff; }
-.ans.correct { background: var(--green-soft); border-color: #86d3a0; color: #14532d; font-weight: 700; }
-.ans.wrong { background: var(--red-soft); border-color: #efb1b1; color: #7f1d1d; }
-.ans:disabled { cursor: default; }
-.qwhy { margin: 7px 0 0; font-size: .82rem; color: var(--green); display: none; }
-.qwhy.show { display: block; }
-.quiz-score { margin: 12px 0 8px; font-weight: 800; color: var(--navy); }
 
-.match { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.match-col { display: grid; gap: 6px; align-content: start; }
-.match-item {
-  border: 1px solid #cdd9ea;
-  background: #fff;
-  border-radius: 9px;
-  padding: 8px 9px;
-  font-size: .84rem;
-  cursor: pointer;
-  text-align: left;
-  line-height: 1.3;
+.q-card .q-num {
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
-.match-item.selected { background: var(--blue-soft); border-color: var(--blue); }
-.match-item.matched { background: var(--green-soft); border-color: #86d3a0; opacity: .8; cursor: default; }
-.match-item.wrong { background: var(--red-soft); border-color: #efb1b1; }
-.match-status { margin: 9px 0; font-size: .84rem; font-weight: 700; color: var(--muted); }
 
-/* wrap and completion */
+.q-card .q-text {
+  margin: 3px 0 12px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--navy);
+}
 
-.exit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.exit-box { background: var(--gold-soft); border: 1px solid #f0d99d; border-radius: 13px; padding: 15px; }
-.exit-box h4 { margin-bottom: 5px; }
-.exit-box p { margin: 0; color: #5b450f; font-size: .95rem; }
-.exit-box p + p { margin-top: 7px; }
-.checklist { margin: 16px 0 0; display: grid; gap: 7px; }
-.checklist label {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  background: #fbfdff;
-  border: 1px solid var(--line);
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.opt {
+  text-align: left;
+  border: 1px solid #cbd8ee;
   border-radius: 10px;
-  padding: 9px 11px;
+  background: #f8faff;
+  padding: 10px 13px;
   cursor: pointer;
-  font-size: .94rem;
+  color: var(--ink);
 }
-.checklist input { margin-top: 3px; accent-color: var(--blue); transform: scale(1.15); flex: 0 0 auto; }
-.steps-count { margin: 9px 0 0; font-size: .84rem; color: var(--muted); font-weight: 700; }
 
-.complete-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
+.opt:hover { background: #eef4ff; border-color: #93b0e8; }
+
+.opt.correct {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: #14532d;
+  font-weight: 700;
 }
-.done-badge {
-  display: inline-block;
+
+.opt.wrong {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: #7f1d1d;
+}
+
+.opt:disabled { cursor: default; }
+
+.why {
+  display: none;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
   background: var(--green-soft);
   color: #14532d;
-  border-radius: 99px;
-  padding: 7px 12px;
-  font-size: .86rem;
-  font-weight: 800;
+  font-size: .94rem;
 }
+
+.why.show { display: block; }
 
 footer {
+  padding: 24px 10px 34px;
   text-align: center;
   color: var(--muted);
-  padding: 30px 16px 40px;
   font-size: .88rem;
-  border-top: 1px solid #e8deca;
-  margin-top: 30px;
 }
 
-/* ---------- responsive ---------- */
-
-@media (max-width: 980px) {
-  .reading-layout, .art-layout, .game-grid { grid-template-columns: 1fr; }
-  .word-card { order: -1; }
-  .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .classroom-sticky { position: static; }
+@media (max-width: 760px) {
+  html { font-size: 17px; }
+  .masthead { padding: 24px 0 20px; }
+  .masthead h1 { letter-spacing: .04em; }
+  .day-tabs { gap: 6px; padding: 8px; }
+  .day-tab { padding: 8px 6px; font-size: .88rem; }
+  .day-tab small { display: none; }
+  .block { padding: 20px 17px; border-radius: 14px; }
+  .day-hero { padding: 24px 20px; }
+  .pair, .lesson-grid, .paint-grid, .options { grid-template-columns: 1fr; }
+  .reading p { font-size: 1.04rem; }
 }
-
-@media (max-width: 650px) {
-  .masthead-inner { align-items: flex-start; }
-  .tagline { text-align: left; max-width: none; }
-  .grade-grid, .steps-grid { grid-template-columns: 1fr; }
-  .grade-card { min-height: 150px; }
-  .panel { border-radius: 16px; padding: 18px; }
-  .lesson-bar { gap: 8px; }
-  .lesson-bar .grade-label { flex: 1 1 100%; order: -1; }
-  .bar-actions { width: 100%; }
-  .bar-actions .btn { flex: 1; }
-  .day-strip { gap: 5px; }
-  .day-tab { padding: 7px 6px; }
-  .day-tab strong { font-size: .8rem; }
-  .day-tab span { font-size: .66rem; }
-  .progress-row { font-size: .74rem; }
-  .teach-block { border-radius: 16px; padding: 18px; }
-  .block-head { gap: 10px; flex-wrap: wrap; }
-  .block-num { width: 38px; height: 38px; }
-  .time-chip { margin-left: 48px; }
-  .pattern-grid { grid-template-columns: 1fr; }
-  .exit-grid { grid-template-columns: 1fr; }
-  .board { grid-template-columns: 1fr 14px 1fr; gap: 0 2px; padding: 5px; }
-  .half { gap: 2px; }
-  .board-labels { grid-template-columns: 1fr 14px 1fr; gap: 0 2px; }
-  .fold-col { font-size: .48rem; }
-  .match { grid-template-columns: 1fr 1fr; gap: 5px; }
-  .match-item { font-size: .78rem; padding: 7px 6px; }
-}
-
-@media (max-width: 380px) {
-  .phi-badge { width: 54px; height: 54px; font-size: 34px; border-radius: 14px; }
-  .board-labels { font-size: .55rem; }
-}
-
-.teach-block .big-idea {
-  background: var(--gold-soft);
-  border-left-color: var(--gold);
-  color: var(--navy);
-  border-radius: 0 14px 14px 0;
-  padding: 16px 20px;
-}
-
-.face-board text { paint-order: stroke; stroke: rgba(255, 246, 223, .85); stroke-width: 3px; }
 
 @media print {
-  .masthead, .classroom-sticky, .home, footer, .planner-tools, .btn { display: none !important; }
+  .day-tabs, footer { display: none !important; }
   body { background: #fff; }
-  .teach-block, .lesson-hero { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
-  .lesson-hero { color: #000; background: #fff; }
-  .lesson-hero h2, .big-idea small { color: #000; }
-  .big-idea { background: #f4f4f4; color: #000; }
-  details.talk, details.answer { display: block; }
-  details.talk > p, details.answer > p { display: block; }
+  .block, .card { box-shadow: none; break-inside: avoid; }
+  .masthead { background: #fff; color: #000; border-bottom: 2px solid #000; padding: 12px 0; }
+  .masthead .brand, .masthead .tagline { color: #333; }
+  .day-hero { background: #fff; color: #000; border: 1px solid #999; }
+  .day-hero h2, .day-hero p { color: #000; }
+  .opt { border: 1px solid #999; }
 }
 </style>
 </head>
 <body>
 
 <header class="masthead">
-  <div class="masthead-inner wrap">
-    <div class="brand">
-      <div class="phi-badge" aria-hidden="true">φ</div>
-      <div>
-        <p class="kicker">BLAST · Holiday Art Academy</p>
-        <h1>GOLDEN RATIO</h1>
-      </div>
-    </div>
-    <p class="tagline">Three lessons · one big idea · one golden face</p>
+  <div class="wrap">
+    <div class="brand">BLAST · Holiday Art Academy</div>
+    <h1>GOLDEN RATIO</h1>
+    <p class="tagline">Three simple days · one shared lesson · two ways to create</p>
   </div>
 </header>
 
+<nav class="day-tabs" aria-label="Choose a day">
+  <button class="day-tab active" data-day="0" aria-current="true">
+    Day 1 <small>What is the Golden Ratio?</small>
+  </button>
+  <button class="day-tab" data-day="1">
+    Day 2 <small>The golden face</small>
+  </button>
+  <button class="day-tab" data-day="2">
+    Day 3 <small>Paint day</small>
+  </button>
+</nav>
+
 <main class="wrap">
-
-  <section id="home" class="home">
-    <div class="panel home-hero">
-      <p class="eyebrow">Three teach-along lessons</p>
-      <h2>Project it. Teach it. Draw a golden face.</h2>
-      <p class="lede">
-        Three complete one-hour lessons. Read and talk together, learn one big idea,
-        practise it in notebooks, then draw and paint a face on the wooden board using
-        simple golden-ratio guides. Choose a class to begin.
-      </p>
-
-      <div class="grade-grid">
-        <button class="grade-card g2" data-grade="2">
-          <div>
-            <span class="grade-num">Grade 2</span>
-            <span class="grade-name">Little Pattern Explorers</span>
-            <p>Patterns, matching halves, a special number, and a friendly golden face.</p>
-          </div>
-          <span class="go">Open Grade 2</span>
-        </button>
-
-        <button class="grade-card g4" data-grade="4">
-          <div>
-            <span class="grade-num">Grade 4</span>
-            <span class="grade-name">Golden Ratio Designers</span>
-            <p>Ratios, famous-face claims, measured proportions and a painted portrait.</p>
-          </div>
-          <span class="go">Open Grade 4</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="panel how">
-      <h2>Every lesson has the same six steps</h2>
-      <p class="hint">The routine stays the same, so children always know what comes next.</p>
-      <div class="steps-grid">
-        <div class="step-card"><span class="step-no">1</span><strong>Big teaching point</strong><span>One sentence to remember.</span></div>
-        <div class="step-card"><span class="step-no">2</span><strong>Read together</strong><span>A short shared reading and talk questions.</span></div>
-        <div class="step-card"><span class="step-no">3</span><strong>Word of the day</strong><span>One important word, said, read and used.</span></div>
-        <div class="step-card"><span class="step-no">4</span><strong>Teaching activity</strong><span>Teacher-led practise with clear “Say” prompts.</span></div>
-        <div class="step-card"><span class="step-no">5</span><strong>Notebook activity</strong><span>Exactly what to copy and complete.</span></div>
-        <div class="step-card"><span class="step-no">6</span><strong>Art block</strong><span>Draw, paint and finish a golden-ratio face on the wooden board.</span></div>
-      </div>
-      <p class="teacher-note">
-        <strong>Teacher tip:</strong> project one day at a time and scroll down as you teach.
-        Answers and suggested responses stay hidden until you tap the question. Use
-        <strong>Bigger text</strong> if the back row needs it.
-      </p>
-    </div>
-  </section>
-
-  <section id="classroom" class="hidden" aria-label="Lesson">
-    <div class="classroom-sticky">
-      <div class="lesson-bar">
-        <button class="btn btn-ghost btn-small" id="backHome">← Change grade</button>
-        <div class="grade-label">
-          <strong id="gradeTitle">Grade 2</strong>
-          <small id="gradeSub">Little Pattern Explorers</small>
-        </div>
-        <div class="bar-actions">
-          <button class="btn btn-ghost btn-small" id="bigType" aria-pressed="false">Bigger text</button>
-          <button class="btn btn-ghost btn-small" id="printLesson">Print / PDF</button>
-        </div>
-      </div>
-      <div class="day-strip" id="dayButtons" aria-label="Choose a lesson"></div>
-      <div class="progress-row">
-        <span id="progressText">0 of 3 lessons completed</span>
-        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
-    </div>
-
-    <div id="lessonContent" aria-live="polite"></div>
-  </section>
-
+  <div id="dayView" aria-live="polite"></div>
 </main>
 
-<footer>
-  BLAST Golden Ratio · Teach-Along Lessons · Read · Notice · Draw · Explain
-</footer>
+<footer>BLAST Golden Ratio · Read · Notice · Draw · Paint</footer>
 
 <script>
-'use strict';
-
-const LESSONS = {
-  2: [
-    {
-      title: 'Patterns and Matching Halves',
-      kicker: 'Lesson 1 · Notice',
-      subtitle: 'Find patterns, test a fold line, and practise the oval shape for a face.',
-      bigIdea: 'A pattern repeats, and a symmetrical picture has two halves that match exactly.',
-      objective: 'Find and continue patterns, show a line of symmetry, and draw a measured oval with matching sides on the art block.',
-      schedule: [['5 min', 'Big idea'], ['10 min', 'Read together'], ['5 min', 'Word of the day'], ['12 min', 'Clap and fold'], ['8 min', 'Notebook'], ['20 min', 'Art block']],
-      word: {
-        word: 'pattern',
-        say: 'PAT-urn',
-        meaning: 'Something that repeats in the same order.',
-        example: 'Clap, snap, clap, snap is a pattern. Red, blue, red, blue is a pattern too.'
+const DAYS = [
+  {
+    day: 1,
+    kicker: `Day 1 · Read and notice`,
+    title: `What is the Golden Ratio?`,
+    bigIdea: `The Golden Ratio is a special comparison: about 1.6 to 1. It helps us plan shapes that look balanced.`,
+    reading: {
+      title: `A Special Comparison`,
+      paragraphs: [
+        `More than 2,000 years ago, a Greek mathematician named Euclid wrote about a special way to divide a line. No one knows who first noticed it. Euclid wrote it down. The name Golden Ratio came much later. In this reading we write it with the Greek letter φ (phi).`,
+        `A ratio compares two sizes. The Golden Ratio is about 1.6 to 1. One part is a little more than one and a half times the other. It is a guide, not a magic rule.`,
+        `Where do we find it on Earth? Sunflower seeds curl in spirals. Pine cones and some shells do too. Spiral galaxies turn in a similar way. Artists and builders also use balanced proportions.`,
+        `Why is it important? It helps us compare sizes and plan shapes that look balanced. It reminds us that maths is in nature and art, not only in books.`
+      ]
+    },
+    word: {
+      word: `ratio`,
+      say: `RAY-shee-oh`,
+      g2: {
+        meaning: `A ratio compares two sizes.`,
+        example: `The ratio of 8 squares to 5 squares is 8 to 5.`
       },
-      reading: {
-        title: 'Patterns All Around',
-        paragraphs: [
-          'A pattern is something that repeats in the same order. Clap, snap, clap, snap is a pattern. Red, blue, red, blue is a pattern too.',
-          'Patterns help us predict. If we know the pattern, we can say what comes next. We can find patterns in tiles, songs, leaves, shells and holiday decorations.',
-          'Some patterns repeat a group. In a star, dot, dot, star, dot, dot pattern, the group is star, dot, dot. The group starts again and again.',
-          'Today we will also look for a different kind of pattern: two sides that match. If a picture folds exactly in half and the two sides land on each other, it has a line of symmetry.'
-        ],
-        talk: [
-          { q: 'What makes something a pattern?', a: 'It repeats in the same order.' },
-          { q: 'How can a pattern help you guess what comes next?', a: 'Find the repeating group, then continue it.' },
-          { q: 'Where can you see a pattern right now?', a: 'Listen for any answer with a repeat: tiles, clothes, clapping, a song.' }
-        ]
-      },
-      teach: {
-        title: 'Clap, snap, fold',
-        intro: 'Everyone joins in. Keep the beat slow and clear so children can hear the repeating group. Then use a paper heart for the fold test.',
-        steps: [
-          { do: 'Clap a simple pattern three times: clap, clap, snap.', say: 'Listen first. Do not join in yet. What group do you hear?' },
-          { do: 'Clap it again and invite the class to join.', say: 'Clap, clap, snap. Again: clap, clap, snap. What comes next?' },
-          { do: 'Hold up a paper heart and ask where the fold line could go.', say: 'Show me with your finger where the line should go. If we fold here, do the halves land on each other?' },
-          { do: 'Fold the heart and hold both halves together.', say: 'Yes — the halves match. This heart has a line of symmetry. Our face picture will use the same idea.' }
-        ],
-        materials: 'Your hands and ears, a paper heart, and a board or projector.',
-        check: 'Every child can say the next sound in the pattern and show a fold line on the heart.'
-      },
-      notebook: {
-        title: 'Follow the pattern in your notebook',
-        intro: 'Copy each strip. Draw or write what comes next. Underline the part that repeats.',
-        patterns: [
-          { label: 'Warm-up', prompt: '🔴 🔵 🔴 🔵 ___', answer: '🔴', why: 'The group is red, blue. After blue comes red.' },
-          { label: 'Shapes', prompt: '⭐ ⚪ ⚪ ⭐ ⚪ ⚪ ___', answer: '⭐', why: 'The group is star, dot, dot.' },
-          { label: 'Numbers', prompt: '1, 2, 1, 2, 1, ___', answer: '2', why: 'The group is 1, 2, so the next number is 2.' }
-        ],
-        tasks: [
-          'Draw a heart and add its fold line down the middle.',
-          'Draw a big oval and a small oval. Write which one is taller.'
-        ],
-        starters: [
-          'The pattern repeats ___.',
-          'The next one is ___ because ___.',
-          'The two halves match because ___.'
-        ]
-      },
-      art: {
-        title: 'Fold line and a matching oval',
-        mode: 'Pencil on the art block',
-        body: 'Before we draw a face, practise the shape and the fold line. Keep both sides the same. Next lesson we will add the eyes, nose and mouth.',
-        steps: [
-          'Place the art block the tall way (portrait).',
-          'Draw a light dotted line down the exact middle — this is the fold line.',
-          'Draw a large oval for the face. Make it about 8 fingers tall and 5 fingers wide.',
-          'Draw one ear on the left, the same distance from the fold line as the right ear.',
-          'Check: are both sides the same? Use a ruler or fold the paper gently.',
-          'Write your name on the back, ready for Lesson 2.'
-        ],
-        supplies: 'Art block, pencil, eraser, ruler (optional).',
-        planner: false,
-        face: false,
-        focus: 'A light fold line first. An oval 8 tall and 5 wide. Ears the same on both sides.'
-      },
-      wrap: {
-        exit: [
-          'Say one pattern from today and what comes next.',
-          'Point to the fold line on your oval and show how the two sides match.'
-        ],
-        checklist: [
-          'I can find the part that repeats.',
-          'I can say what comes next in a pattern.',
-          'I drew a fold line and matching sides.'
-        ]
+      g4: {
+        meaning: `A ratio compares two amounts. We can write 8 to 5 as 8 ÷ 5 = 1.6.`,
+        example: `8 to 5 is close to the Golden Ratio.`
       }
     },
-    {
-      title: 'A Golden Face',
-      kicker: 'Lesson 2 · Draw',
-      subtitle: 'Meet φ, see a real-life example, and draw a face with golden guides in pencil.',
-      bigIdea: 'Artists use simple guides — a face about 8 units tall and 5 units wide — to plan a balanced face.',
-      objective: 'Understand φ as an approximate ratio of about 1.6, place the eyes, nose and mouth using simple guides, and draw a face on the wooden board.',
-      schedule: [['5 min', 'Big idea'], ['10 min', 'Read together'], ['5 min', 'Word of the day'], ['12 min', 'Face guide'], ['8 min', 'Notebook'], ['20 min', 'Draw on board']],
-      word: {
-        word: 'ratio',
-        say: 'RAY-shee-oh',
-        meaning: 'A way to compare two amounts by dividing.',
-        example: 'A face 8 units tall and 5 units wide has a ratio of 8 to 5, or 1.6.'
-      },
-      reading: {
-        title: 'A Face with Golden Guides',
-        paragraphs: [
-          'The Golden Ratio is a special size relationship. We write it with the Greek letter φ and say “phi”. It is about 1.6.',
-          'A face can be planned with simple guides. Draw an oval about 8 units tall and 5 units wide. The ratio 8 ÷ 5 = 1.6 is close to φ.',
-          'The eyes sit about halfway down the head. The bottom of the nose is about halfway between the eyes and the chin. The mouth is about halfway between the nose and the chin.',
-          'Some magazines compare famous faces with a golden-ratio mask. The model Bella Hadid often appears in these “golden ratio face” lists. These lists are entertainment, not scientific proof — and every face is different and beautiful.'
-        ],
-        talk: [
-          { q: 'What does φ mean here?', a: 'A special ratio, about 1.6 to 1.' },
-          { q: 'Where do the eyes go on our face guide?', a: 'About halfway down the head.' },
-          { q: 'Should every real face match the mask exactly?', a: 'No. The mask is a drawing guide, and real faces vary.' }
-        ],
-        famous: {
-          title: 'A real-life example',
-          text: 'Model Bella Hadid is often named in magazine “golden ratio face” lists. A computer compares points on a photo with a mask. It is a fun media measurement, not proof of beauty — and it does not mean every face should look the same.'
-        }
-      },
-      teach: {
-        title: 'Build the face guide',
-        intro: 'Draw one large guide on the board while children copy the steps in the air or on their desks. Keep the language simple: tall, wide, halfway.',
+    lesson: {
+      title: `Show it with two strips`,
+      steps: [
+        { t: `Hold up two strips`, d: `Make one strip 8 squares long and one 5 squares long. Ask: which is longer?` },
+        { t: `Count together`, d: `Count 8 squares, then 5 squares. Say: 8 to 5 is our ratio.` },
+        { t: `Compare`, d: `The long strip is a little more than one and a half times the short strip. That is about 1.6 to 1.` },
+        { t: `Say it`, d: `This is the Golden Ratio. It is a helpful guide for art and design.` }
+      ]
+    },
+    activity: {
+      g2: {
+        title: `Notebook rectangle`,
+        tag: `Notebook · 8 minutes`,
         steps: [
-          { do: 'Draw a large oval. Mark it 8 units tall and 5 units wide.', say: 'Eight tall and five wide. Eight divided by five is 1.6 — close to φ.' },
-          { do: 'Draw the fold line down the middle.', say: 'The fold line helps both sides match. Our face will be symmetrical.' },
-          { do: 'Draw the eye line halfway down the oval. Mark two eyes, about one eye-width apart.', say: 'Eyes halfway. If the eyes are too high, the face looks strange. Halfway is our guide.' },
-          { do: 'Mark the nose halfway between the eye line and the chin, and the mouth halfway between the nose and the chin.', say: 'Nose halfway down the lower half. Mouth halfway below the nose. Simple guides, not rules.' }
+          `Draw a rectangle 5 squares across and 8 squares down.`,
+          `Count the squares out loud with a partner.`,
+          `Colour every square.`,
+          `Write 8 to 5 under the rectangle.`
         ],
-        materials: 'Board or projector, ruler, pencil. Children watch and copy the guide in the air first.',
-        check: 'Children can point to the halfway eye line, the nose guide and the mouth guide.'
+        note: `If you finish, draw a second rectangle 10 squares across and 16 down. What do you notice?`
       },
-      notebook: {
-        title: 'My face map',
-        intro: 'Copy the oval and the guide lines. Label each line. Then answer in a full sentence.',
-        tasks: [
-          'Draw an oval 8 squares tall and 5 squares wide. Label 8 and 5.',
-          'Draw the fold line, eye line, nose line and mouth line.',
-          'Write: 8 ÷ 5 = ___, which is close to ___.',
-          'Write one sentence about Bella Hadid and the golden-ratio mask.'
-        ],
-        starters: [
-          'My oval is ___ squares tall and ___ squares wide.',
-          'The eyes go halfway down because ___.',
-          'The mask is only a guide because ___.'
-        ]
-      },
-      art: {
-        title: 'Draw a golden face on the wooden board',
-        mode: 'Pencil on the wooden board',
-        body: 'Draw a calm, friendly face using the guides. Work lightly first. You will paint it in Lesson 3.',
+      g4: {
+        title: `Measure the board`,
+        tag: `Wooden board or notebook · 10 minutes`,
         steps: [
-          'Place the wooden board the tall way. Draw a light fold line down the middle.',
-          'Draw an oval about 8 units tall and 5 units wide. Keep it light.',
-          'Draw the eye line halfway down. Add two eyes, about one eye-width apart.',
-          'Mark the nose halfway between the eyes and the chin. Mark the mouth halfway between the nose and the chin.',
-          'Draw ears between the eye line and the nose line, the same on both sides.',
-          'Add hair, a hat or a star earring on both sides. Check the fold line before darkening your lines.'
+          `Measure a rectangle 5 cm across and 8 cm down. Draw it lightly.`,
+          `Divide 8 by 5. Write the answer: 1.6.`,
+          `Measure the height and width of your wooden board. Are they close to 8 to 5? Write both numbers.`,
+          `Mark the rectangle lightly. We will use it for the face tomorrow.`
         ],
-        supplies: 'Wooden board, pencil, eraser, ruler, optional mirror.',
-        planner: false,
-        face: true,
-        focus: '8 tall, 5 wide. Eyes halfway. Nose and mouth halfway down the lower half. Light lines first.'
-      },
-      wrap: {
-        exit: [
-          'Show your eye line and explain why it is halfway.',
-          'What is the ratio 8 to 5? Why is it only approximately φ?'
-        ],
-        checklist: [
-          'I can explain φ as about 1.6.',
-          'I placed the eyes, nose and mouth using guides.',
-          'My face has a fold line and matching sides.'
-        ]
+        note: `Careful: 5 cm across and 8 cm down is a rectangle, not the whole board.`
       }
     },
-    {
-      title: 'Paint and Golden Games',
-      kicker: 'Lesson 3 · Paint and prove',
-      subtitle: 'Paint your golden face, play the review games, and explain your choices.',
-      bigIdea: 'A golden face uses matching halves and careful proportions, and we can explain both.',
-      objective: 'Paint the face on the wooden board, review patterns, symmetry and φ, and write a short artist note.',
-      schedule: [['5 min', 'Big idea'], ['8 min', 'Read together'], ['5 min', 'Word of the day'], ['8 min', 'Paint demo'], ['10 min', 'Notebook'], ['14 min', 'Paint and share'], ['10 min', 'Golden games']],
-      word: {
-        word: 'symmetry',
-        say: 'SIM-uh-tree',
-        meaning: 'When two halves match exactly across a line.',
-        example: 'A face painted the same on both sides of the fold line has symmetry.'
+    challenge: {
+      g2: {
+        title: `Longer or shorter?`,
+        text: `Find one long object and one short object. Point to the longer one. Say: the long side is longer than the short side.`,
+        line: `Show your partner.`
       },
-      reading: {
-        title: 'Why the Guides Work',
-        paragraphs: [
-          'Our face guide used an oval 8 units tall and 5 units wide. That is a ratio of 1.6, close to φ.',
-          'The guides are not rules. They help us place the eyes, nose and mouth so the face looks balanced. Real faces are all different.',
-          'Symmetry helps us check the painting. Matching points should be the same distance from the fold line on both sides.',
-          'Artists explain their choices. Today you will say what guides you used, what you painted on both sides, and what you are proud of.'
-        ],
-        talk: [
-          { q: 'Which guide helped you most?', a: 'Accept any clear answer: the fold line, the halfway eye line, the oval, or the nose/mouth lines.' },
-          { q: 'How can you check your painting?', a: 'Compare matching points on both sides of the fold line.' },
-          { q: 'Why are the guides not rules?', a: 'Because real faces vary; the guides are a planning tool.' }
-        ]
+      g4: {
+        title: `Closer to 8 to 5`,
+        text: `Find two objects. Measure both. Which pair is closer to 8 to 5? Write the numbers and one sentence.`,
+        line: `Use a ruler and show your numbers.`
+      }
+    },
+    quiz: [
+      {
+        q: `What is the Golden Ratio close to?`,
+        options: [`2 to 1`, `1.6 to 1`, `10 to 1`],
+        answer: 1,
+        why: `It is about 1.6 to 1. One part is a little more than one and a half times the other.`
       },
-      teach: {
-        title: 'Paint the big shapes first',
-        intro: 'Demonstrate on a small board. Children watch one step, then paint one step. Keep the palette limited.',
+      {
+        q: `Who wrote about a special way to divide a line more than 2,000 years ago?`,
+        options: [`Bella Hadid`, `Euclid`, `An astronaut`],
+        answer: 1,
+        why: `Euclid was a Greek mathematician. The name Golden Ratio came much later.`
+      },
+      {
+        q: `Where can we see spiral patterns on Earth?`,
+        options: [`Only in books`, `Only in triangles`, `In sunflowers and shells`],
+        answer: 2,
+        why: `Sunflower seeds, pine cones, some shells and spiral galaxies all show curling patterns.`
+      }
+    ]
+  },
+  {
+    day: 2,
+    kicker: `Day 2 · Read and draw`,
+    title: `The Golden Face`,
+    bigIdea: `Artists plan a face with simple guides: an oval, a fold line, and lines for the eyes, nose and mouth.`,
+    reading: {
+      title: `Planning a Face`,
+      paragraphs: [
+        `Yesterday we learned that the Golden Ratio is about 1.6 to 1. Today we use it to plan a face.`,
+        `Many artists start with an oval about 8 parts tall and 5 parts wide. 8 to 5 is close to 1.6 to 1. The oval is a starting shape, not a test.`,
+        `Then they add simple guides: a fold line down the middle, eyes halfway (4 of 8), a nose at 6, and a mouth at 7. These lines help both sides match.`,
+        `Real faces are all different. People online say that model Bella Hadid has a "golden ratio face". It is fun to measure, but beauty is not a maths score.`
+      ]
+    },
+    word: {
+      word: `proportion`,
+      say: `pruh-POR-shun`,
+      g2: {
+        meaning: `How the parts of a picture fit together.`,
+        example: `A big head and a small body can look out of proportion.`
+      },
+      g4: {
+        meaning: `The size relationship between two parts.`,
+        example: `Our face is 8 parts tall and 5 parts wide. That is a proportion.`
+      }
+    },
+    lesson: {
+      title: `Draw the guides with me`,
+      steps: [
+        { t: `Draw an oval`, d: `Make it about 8 fingers tall and 5 fingers wide.` },
+        { t: `Add the fold line`, d: `Draw a light dotted line down the exact middle.` },
+        { t: `Mark the eyes`, d: `The eyes go halfway down the oval, at 4 of 8.` },
+        { t: `Mark the nose and mouth`, d: `The nose goes at 6. The mouth goes at 7. Check that both sides match.` }
+      ]
+    },
+    activity: {
+      g2: {
+        title: `Art block face`,
+        tag: `Art block · pencil · 15 minutes`,
         steps: [
-          { do: 'Paint the largest areas first: face, hair or hat.', say: 'Big brush first, small brush later. Keep the paint light so the pencil lines still show.' },
-          { do: 'Paint the same shape on the other side of the fold line.', say: 'Same colour, same shape, same distance from the middle.' },
-          { do: 'Use a thin brush for eyes, nose and mouth.', say: 'Small brush, small strokes. Wait for the paint to dry before adding details.' },
-          { do: 'Add one repeated decoration on both sides.', say: 'A star, a dot or a snowflake — the same on both sides.' }
+          `Draw a big oval, 8 fingers tall and 5 fingers wide.`,
+          `Draw a light fold line down the middle.`,
+          `Draw two eyes on the halfway line.`,
+          `Add a nose at 6 and a mouth at 7.`,
+          `Check: are both sides the same?`
         ],
-        materials: 'A small demonstration board, paints, two brush sizes, water, cloth.',
-        check: 'Children can name the order: big areas first, small details last.'
+        note: `Keep your pencil light. We will paint this face on Day 3.`
       },
-      games: {
-        title: 'Golden games',
-        quiz: [
-          { q: 'Which one is a pattern?', options: ['red, blue, red, blue', 'red, blue, green', 'one red square'], answer: 0, why: 'It repeats the same group: red, blue.' },
-          { q: 'A fold line makes how many matching halves?', options: ['1', '2', '3'], answer: 1, why: 'A fold line splits a shape into two halves.' },
-          { q: 'φ is approximately…', options: ['1.6', '10', '0.5'], answer: 0, why: 'φ is about 1.6 to 1.' },
-          { q: 'On our face guide, the eyes go…', options: ['halfway down', 'at the very top', 'on the chin'], answer: 0, why: 'The eye line is halfway down the oval.' },
-          { q: 'Which shape has a line of symmetry?', options: ['heart', 'boot', 'letter J'], answer: 0, why: 'A heart matches when folded down the middle.' }
-        ],
-        pairs: [
-          { word: 'Pattern', meaning: 'Something that repeats.' },
-          { word: 'Symmetry', meaning: 'Two halves that match.' },
-          { word: 'Fold line', meaning: 'The middle line.' },
-          { word: 'Ratio', meaning: 'A comparison of two sizes.' }
-        ]
-      },
-      notebook: {
-        title: 'My golden artist note',
-        intro: 'Copy and finish these sentences in your notebook. Then read them to a partner.',
-        starters: [
-          'My face artwork is called ___.',
-          'I used a guide to place ___.',
-          'My fold line makes symmetry because ___.',
-          'The ratio 8 to 5 is about ___.',
-          'I am proud of ___ because ___.'
-        ]
-      },
-      art: {
-        title: 'Paint and share your golden face',
-        mode: 'Paint on the wooden board',
-        body: 'Paint the pencil face from Lesson 2. Keep both sides matching. Finish with one repeated decoration, then show your work.',
+      g4: {
+        title: `Wooden board face`,
+        tag: `Wooden board · pencil · 20 minutes`,
         steps: [
-          'Cover the table and put on an apron.',
-          'Paint the largest areas first, using light coats.',
-          'Paint the matching area on the other side with the same colour.',
-          'Use a thin brush for the eyes, nose and mouth.',
-          'Add one repeated decoration on both sides.',
-          'Dry the board, then place it on the gallery table and explain one choice.'
+          `Measure 8 units tall and 5 units wide. Draw a light oval.`,
+          `Draw the fold line down the middle.`,
+          `Mark 4 for the eyes, 6 for the nose, and 7 for the mouth.`,
+          `Measure three points on the left and the same three on the right. Are they equal?`,
+          `Fix any side that does not match. Keep the lines light.`
         ],
-        supplies: 'Wooden board with pencil face, paints, brushes, water, cloth, apron.',
-        planner: false,
-        face: false,
-        focus: 'Big areas first. Matching colour and shape on both sides. Explain one choice.'
+        note: `Use cm, or use one finger width as one unit. Write your unit at the top of the board.`
+      }
+    },
+    challenge: {
+      g2: {
+        title: `Fold and check`,
+        text: `Place a ruler on the fold line. Do the two halves of your face match? Fix one thing if they do not.`,
+        line: `Say: my face has matching halves.`
       },
-      wrap: {
-        exit: [
-          'Show one matching pair of points on your painting.',
-          'Say one thing you can now explain that you could not explain in Lesson 1.'
+      g4: {
+        title: `Measure the match`,
+        text: `Measure three pairs of points from the fold line. Write the left and right distances. Are they equal?`,
+        line: `Record your numbers in your notebook.`
+      }
+    },
+    quiz: [
+      {
+        q: `How many parts tall is our face oval?`,
+        options: [`5 parts`, `10 parts`, `8 parts`],
+        answer: 2,
+        why: `The oval is 8 parts tall and 5 parts wide. That is close to 1.6 to 1.`
+      },
+      {
+        q: `Where do the eyes go?`,
+        options: [`At the very top`, `Halfway down, at 4`, `At the very bottom, at 8`],
+        answer: 1,
+        why: `Half of 8 is 4, so the eyes sit halfway down the oval.`
+      },
+      {
+        q: `Does every real face match the guide exactly?`,
+        options: [`Yes, every face is the same`, `No, real faces are all different`, `Only faces on paper`],
+        answer: 1,
+        why: `The guides are a starting point. Real faces are all different, and that is good.`
+      }
+    ]
+  },
+  {
+    day: 3,
+    kicker: `Day 3 · Paint day`,
+    title: `Paint the Golden Face`,
+    bigIdea: `No new teaching today. We paint the face we planned on the wooden board.`,
+    paint: {
+      title: `Paint together in six steps`,
+      steps: [
+        { t: `Check the guides`, d: `Look at your pencil face. Redraw any light line you need.` },
+        { t: `Paint the face`, d: `Paint the oval first. Let it dry a little.` },
+        { t: `Add the features`, d: `Paint the eyes, nose and mouth on your guide lines.` },
+        { t: `Add hair and background`, d: `Keep the two sides balanced.` },
+        { t: `Add a pattern`, d: `Paint a matching detail on both sides.` },
+        { t: `Sign and explain`, d: `Write your name on the back. Say one thing that matches.` }
+      ]
+    },
+    activity: {
+      g2: {
+        title: `Paint your face`,
+        tag: `Wooden board · paint · 25 minutes`,
+        steps: [
+          `Paint your oval face. Use two colours.`,
+          `Paint the eyes, nose and mouth.`,
+          `Add one pattern on both sides.`,
+          `Sign your name on the back.`
         ],
-        checklist: [
-          'I can explain a pattern, a fold line and a ratio.',
-          'I can check whether two halves match.',
-          'I can explain one choice in my artwork.'
-        ]
+        note: `It does not have to be perfect. Keep both sides as close as you can.`
+      },
+      g4: {
+        title: `Paint and prove`,
+        tag: `Wooden board · paint · 30 minutes`,
+        steps: [
+          `Paint your measured face. Keep the 8 to 5 shape.`,
+          `Paint the features on your guide lines.`,
+          `Add one balanced pattern on both sides.`,
+          `On the back, write: 8 tall, 5 wide, eyes at 4.`,
+          `Write one sentence about your proportion.`
+        ],
+        note: `If your paint covers a guide, you can measure again after it dries.`
+      }
+    },
+    challenge: {
+      g2: {
+        title: `Gallery walk`,
+        text: `When the paint is dry, walk to a partner. Find one detail that matches on both sides of their face. Point and say: these two match.`,
+        line: `Then let your partner find one on your face.`
+      },
+      g4: {
+        title: `Measure the finished face`,
+        text: `After the paint dries, measure your face again. Is it still close to 8 to 5? Write the numbers and say yes or no.`,
+        line: `Explain one change you made while painting.`
       }
     }
-  ],
-  4: [
-    {
-      title: 'The Golden Ratio and the Human Face',
-      kicker: 'Lesson 1 · Discover φ',
-      subtitle: 'Meet φ, test famous-face claims, and measure the guide lines for a portrait.',
-      bigIdea: 'The Golden Ratio is an approximate relationship of about 1.618 to 1, and simple ratios can help plan a balanced face.',
-      objective: 'Explain φ, calculate Fibonacci ratios, place face guides using a 8:5 plan, and mark measured guide lines on the wooden board.',
-      schedule: [['5 min', 'Big idea'], ['10 min', 'Read together'], ['5 min', 'Word of the day'], ['15 min', 'Measure and calculate'], ['10 min', 'Notebook'], ['15 min', 'Mark the board']],
-      word: {
-        word: 'ratio',
-        say: 'RAY-shee-oh',
-        meaning: 'A comparison of two amounts, found by dividing one by the other.',
-        example: 'A face 8 units tall and 5 units wide has a ratio of 8 to 5, or 1.6 — close to φ.'
-      },
-      reading: {
-        title: 'Meeting φ',
-        paragraphs: [
-          'The Golden Ratio compares a larger length to a smaller length. We write it with the Greek letter φ, called “phi”. Its value is approximately 1.618.',
-          'The Fibonacci sequence begins 1, 1, 2, 3, 5, 8, 13. Each number is the sum of the two before it. Divide a number by the one before it: 8 ÷ 5 = 1.6, 13 ÷ 8 = 1.625, 21 ÷ 13 ≈ 1.615. The answers get closer to φ.',
-          'Portrait artists use guides. A common plan makes the head about 8 units tall and 5 units wide. The eye line sits halfway down. The base of the nose sits halfway between the eyes and the chin. The mouth sits halfway between the nose and the chin.',
-          'These are planning guides, not rules. Real faces vary in many beautiful ways. A ratio can help you notice balance, but it cannot measure a person’s worth or beauty.'
-        ],
-        talk: [
-          { q: 'What two things does a ratio compare?', a: 'Two amounts or lengths, by dividing one by the other.' },
-          { q: 'Why do we say φ is approximately 1.618?', a: 'The Fibonacci ratios get closer to it but never land on exactly the same value.' },
-          { q: 'Why are face guides not rules?', a: 'Real faces vary; the guides are a planning tool and not a measure of beauty.' }
-        ]
-      },
-      teach: {
-        title: 'Measure a face map',
-        intro: 'Draw one large face map on the board. Give pairs a ruler and ask them to check each halfway point before you draw it.',
-        steps: [
-          { do: 'Draw an oval 8 units tall and 5 units wide. Label the height and width.', say: 'Eight divided by five is 1.6. That is close to φ. Is it exactly φ?' },
-          { do: 'Draw the eye line at 4 units — exactly halfway down.', say: 'Eyes halfway. Measure from the top and from the chin. Are both distances the same?' },
-          { do: 'Mark the nose at 6 units and the mouth at 7 units.', say: 'The nose is halfway between the eyes and the chin. The mouth is halfway between the nose and the chin.' },
-          { do: 'Draw the fold line and check matching points with a ruler.', say: 'Measure from the fold line to each eye. They should be equal. That is evidence of symmetry.' }
-        ],
-        materials: 'Ruler, pencil, board or projector, calculator.',
-        check: 'Pairs can measure the 8:5 ratio and locate the halfway eye line accurately.'
-      },
-      notebook: {
-        title: 'Calculate and label',
-        intro: 'Show every calculation. Then copy the face map and label each guide line.',
-        patterns: [
-          { label: 'First ratio', prompt: '8 ÷ 5 = ___', answer: '1.6', why: '8 ÷ 5 = 1.6, close to φ.' },
-          { label: 'Next ratio', prompt: '13 ÷ 8 = ___', answer: '1.625', why: '13 ÷ 8 = 1.625.' },
-          { label: 'Closer still', prompt: '21 ÷ 13 ≈ ___', answer: '1.615', why: '21 ÷ 13 ≈ 1.615, closer to 1.618.' }
-        ],
-        tasks: [
-          'Draw an oval 8 squares tall and 5 squares wide. Label the height and width.',
-          'Add and label: fold line, eye line at 4, nose at 6, mouth at 7.',
-          'Measure from the fold line to each eye. Write both measurements and say whether they match.'
-        ],
-        starters: [
-          'The ratio 8 to 5 is approximately ___.',
-          'As the Fibonacci numbers grow, the ratios ___.',
-          'The fold line is evidence of symmetry because ___.'
-        ]
-      },
-      art: {
-        title: 'Mark measured guides on the board',
-        mode: 'Pencil and ruler on the wooden board',
-        body: 'Do not draw the whole face yet. Measure and mark the guide lines lightly so Lesson 2 is accurate.',
-        steps: [
-          'Place the board the tall way. Draw a light fold line down the middle.',
-          'Measure the working height. Mark 0 at the top and 8 units at the chin.',
-          'Draw an oval 8 units tall and 5 units wide in light pencil.',
-          'Mark the eye line at 4, the nose at 6 and the mouth at 7.',
-          'Measure from the fold line to each eye position. Adjust until they match.',
-          'Write the ratio 8:5 ≈ 1.6 lightly in the corner.'
-        ],
-        supplies: 'Wooden board, ruler, pencil, eraser, calculator.',
-        planner: false,
-        face: true,
-        focus: 'Light lines. Measure from the fold line. Eye line at 4, nose at 6, mouth at 7.'
-      },
-      wrap: {
-        exit: [
-          'Calculate 8 ÷ 5 and explain how it connects to φ.',
-          'Show one pair of matching measurements from your fold line.'
-        ],
-        checklist: [
-          'I can explain φ as an approximate ratio.',
-          'I can calculate Fibonacci ratios.',
-          'I measured and marked accurate face guides.'
-        ]
-      }
-    },
-    {
-      title: 'Draw a Golden Face',
-      kicker: 'Lesson 2 · Draw',
-      subtitle: 'Investigate a famous-face claim, then draw a measured portrait on the wooden board.',
-      bigIdea: 'A strong portrait uses proportion and symmetry as guides, while still showing a real, individual face.',
-      objective: 'Evaluate a media golden-ratio claim, place facial features proportionally, and draw a symmetrical portrait in pencil on the wooden board.',
-      schedule: [['5 min', 'Big idea'], ['10 min', 'Read together'], ['5 min', 'Word of the day'], ['12 min', 'Draw together'], ['8 min', 'Notebook'], ['20 min', 'Draw on board']],
-      word: {
-        word: 'symmetry',
-        say: 'SIM-uh-tree',
-        meaning: 'When two halves match exactly across a line.',
-        example: 'A portrait has symmetry when matching features sit the same distance from the fold line.'
-      },
-      reading: {
-        title: 'Famous Faces and Golden Claims',
-        paragraphs: [
-          'Magazines sometimes publish “golden ratio face” rankings. They place a computer mask over a photo and compare points such as the eyes, nose and mouth. Model Bella Hadid and actor George Clooney have both appeared in these lists.',
-          'The rankings are media entertainment. They use chosen photos, particular measurements and a mask that cannot fit every face. They are not scientific proof that one face is better than another.',
-          'Artists use proportion differently. A guide helps you plan the large shapes, then you look carefully at the person in front of you and draw what you actually see.',
-          'Symmetry is a useful check, not a rule. Many faces are slightly asymmetric, and that is normal. In our drawing, the fold line helps us place features evenly.'
-        ],
-        talk: [
-          { q: 'What does a golden-ratio face mask compare?', a: 'Points on a photo, such as the eyes, nose and mouth, with a set of proportions.' },
-          { q: 'Why is a magazine ranking not scientific proof?', a: 'It uses chosen photos and a fixed mask; it cannot measure beauty or fit every face.' },
-          { q: 'How should an artist use a guide?', a: 'Plan the large shapes, then observe the real person and adjust.' }
-        ],
-        famous: {
-          title: 'A real-life example',
-          text: 'Model Bella Hadid and actor George Clooney are often named in “golden ratio face” lists. These lists compare photographs with a mask. They are fun to discuss, but they are not scientific proof — and they do not define who is beautiful.'
-        }
-      },
-      teach: {
-        title: 'From map to face',
-        intro: 'Draw on the board while children follow on their guide. Move from large shapes to small details. Keep the fold line visible.',
-        steps: [
-          { do: 'Start with the measured oval and the three guide lines.', say: 'Large shape first. We do not draw the eyes until the map is right.' },
-          { do: 'Place the eyes on the halfway line, one eye-width apart.', say: 'The space between the eyes is about one eye wide. Check with your thumb.' },
-          { do: 'Draw the nose from between the eyes to the nose line; draw the mouth on the mouth line.', say: 'Nose ends at 6. Mouth sits at 7. Keep both centred on the fold line.' },
-          { do: 'Add ears between the eye and nose lines, then hair or a hat on both sides.', say: 'Ears match. Hair can be uneven, but the main shape should balance.' },
-          { do: 'Check matching points with a ruler or a small mirror.', say: 'Measure from the fold line. Adjust lightly before darkening any line.' }
-        ],
-        materials: 'Board, ruler, pencil, eraser, small mirror (optional).',
-        check: 'Children can place the eyes on the halfway line and keep matching features equidistant from the fold line.'
-      },
-      notebook: {
-        title: 'Plan before you draw',
-        intro: 'Draw a small plan and write one sentence about the famous-face claim. Then begin on the board.',
-        tasks: [
-          'Draw a small oval 8 by 5. Mark the eye, nose and mouth lines.',
-          'Write two sentences: one fact from the reading and one opinion about the magazine ranking.',
-          'List the features you will keep symmetrical: eyes, ears, cheeks, hat or hair shape.'
-        ],
-        starters: [
-          'The magazine ranking uses ___.',
-          'I think the ranking is ___ because ___.',
-          'I will keep ___ symmetrical by ___ (measuring / counting / using the fold line).'
-        ]
-      },
-      art: {
-        title: 'Draw your golden face',
-        mode: 'Pencil on the wooden board',
-        body: 'Draw a complete face from the guide lines. Keep the main features balanced. Add one personal detail, such as a hat, glasses or a star earring.',
-        steps: [
-          'Re-check the guide lines from Lesson 1. Keep them light.',
-          'Draw the eyes on the halfway line, about one eye-width apart.',
-          'Draw the nose ending at the nose line and the mouth on the mouth line.',
-          'Add ears and eyebrows, matching their distance from the fold line.',
-          'Add hair, a hat or glasses. Keep the main outline balanced.',
-          'Measure three matching pairs before darkening the best lines.'
-        ],
-        supplies: 'Wooden board with guides, ruler, pencil, eraser, mirror (optional).',
-        planner: false,
-        face: true,
-        focus: 'Eyes halfway. Nose at 6. Mouth at 7. Measure matching pairs before darkening.'
-      },
-      wrap: {
-        exit: [
-          'Point to a feature you placed using a ratio or a halfway guide.',
-          'Explain why the golden-ratio face mask is only a guide.'
-        ],
-        checklist: [
-          'I can explain a famous-face claim with a caution.',
-          'I placed facial features using proportion.',
-          'I checked at least three matching pairs.'
-        ]
-      }
-    },
-    {
-      title: 'Paint, Prove, Present',
-      kicker: 'Lesson 3 · Paint and prove',
-      subtitle: 'Paint the portrait, gather evidence, play the challenge and present your choices.',
-      bigIdea: 'A strong explanation connects a claim to evidence from the work.',
-      objective: 'Paint the portrait, review key ideas through games, write an artist statement with evidence, and present the artwork.',
-      schedule: [['5 min', 'Big idea'], ['8 min', 'Read together'], ['5 min', 'Word of the day'], ['8 min', 'Paint demo'], ['12 min', 'Notebook'], ['12 min', 'Paint and present'], ['10 min', 'Golden games']],
-      word: {
-        word: 'evidence',
-        say: 'EV-uh-dunce',
-        meaning: 'Facts or details that support an explanation.',
-        example: 'Matching measurements from the fold line are evidence of symmetry.'
-      },
-      reading: {
-        title: 'Prove It with Evidence',
-        paragraphs: [
-          'An explanation makes a claim and supports it with evidence. A claim might be: “My portrait uses an approximate golden ratio.”',
-          'Evidence could be measurements, a labelled diagram, a calculation or a visible pattern. “The head is 8 units tall and 5 wide, so 8 ÷ 5 = 1.6” is evidence.',
-          'A strong explanation also says why the choice matters: how it helped the face look balanced, clear or interesting.',
-          'Today you will paint, write your evidence and present. You will also ask one question about another artist’s choices.'
-        ],
-        talk: [
-          { q: 'What is the difference between a claim and evidence?', a: 'A claim is what you say is true; evidence supports it with details.' },
-          { q: 'What evidence could prove symmetry?', a: 'Matching measurements from the fold line, or a fold test.' },
-          { q: 'How can you answer a question you are unsure about?', a: 'Say what you know, point to the work, or explain what you would check.' }
-        ]
-      },
-      teach: {
-        title: 'Paint with control',
-        intro: 'Demonstrate on a small board. Children watch one step, then paint one step. Keep the palette limited and the details last.',
-        steps: [
-          { do: 'Paint the largest areas first: face, hair and hat.', say: 'Big brush, light coat. Keep the pencil guides visible.' },
-          { do: 'Paint matching areas on both sides with the same colour.', say: 'Same colour, same distance from the fold line. Check before the paint dries.' },
-          { do: 'Use a thin brush for eyes, nose, mouth and eyebrows.', say: 'Small brush, small strokes. Let the base dry first.' },
-          { do: 'Add one repeated decoration, then prepare your evidence statement.', say: 'A pattern on both sides, plus measurements, gives you two kinds of evidence.' }
-        ],
-        materials: 'Small demonstration board, paints, two brush sizes, water, cloth.',
-        check: 'Children can name the painting order and one way they will check symmetry.'
-      },
-      games: {
-        title: 'Golden team challenge',
-        quiz: [
-          { q: 'Which calculation is closest to φ?', options: ['8 ÷ 5', '10 ÷ 2', '3 ÷ 5'], answer: 0, why: '8 ÷ 5 = 1.6, close to 1.618.' },
-          { q: 'On the 8-unit face map, the eye line is at…', options: ['4', '2', '8'], answer: 0, why: 'The eyes sit halfway down, at 4 units.' },
-          { q: 'How can you prove symmetry?', options: ['Measure matching points from the fold line', 'Use more colours', 'Make it bigger'], answer: 0, why: 'Equal distances from the fold line show the halves match.' },
-          { q: 'What is the next Fibonacci number after 13?', options: ['20', '21', '26'], answer: 1, why: '8 + 13 = 21.' },
-          { q: 'A magazine golden-ratio face ranking is…', options: ['scientific proof of beauty', 'a media comparison, not proof', 'a law of drawing'], answer: 1, why: 'It compares chosen photos with a mask; it is not scientific proof.' },
-          { q: 'Which is evidence for a claim about proportion?', options: ['“It looks nice”', '“The head is 8 units tall and 5 wide”', '“I used blue”'], answer: 1, why: 'Measurements support a claim about proportion.' }
-        ],
-        pairs: [
-          { word: 'Ratio', meaning: 'A comparison by division.' },
-          { word: 'Proportion', meaning: 'The relationship between sizes.' },
-          { word: 'Symmetry', meaning: 'Matching halves across a line.' },
-          { word: 'φ', meaning: 'A ratio of about 1.618.' },
-          { word: 'Evidence', meaning: 'Details that support a claim.' }
-        ]
-      },
-      notebook: {
-        title: 'Artist statement with evidence',
-        intro: 'Write a short statement in your notebook. Use at least one measurement and one mathematical term.',
-        starters: [
-          'My portrait is called ___.',
-          'It uses an approximate golden ratio because ___.',
-          'The measurements ___ and ___ are evidence that ___.',
-          'My fold line creates symmetry because ___.',
-          'The famous-face ranking is only a guide because ___.',
-          'If I made it again, I would ___ because ___.'
-        ]
-      },
-      art: {
-        title: 'Paint and present the portrait',
-        mode: 'Paint and present',
-        body: 'Paint the portrait from Lesson 2. Finish with a repeated detail, then present your mathematical choices and evidence.',
-        steps: [
-          'Re-check the pencil guides and matching points before painting.',
-          'Paint the largest areas first with light coats.',
-          'Paint matching areas on both sides with the same colour.',
-          'Use a thin brush for the facial features.',
-          'Add one repeated decoration on both sides.',
-          'Display the work with your statement and present for one minute.'
-        ],
-        supplies: 'Wooden board with pencil portrait, paints, brushes, water, cloth, apron, artist statement.',
-        planner: false,
-        face: false,
-        focus: 'Paint big to small. Keep matching sides. Present a claim and a piece of evidence.'
-      },
-      wrap: {
-        exit: [
-          'Make one claim about your portrait and support it with evidence.',
-          'Name one idea you can now explain better than in Lesson 1.'
-        ],
-        checklist: [
-          'I can explain φ, proportion and symmetry accurately.',
-          'I can support a claim with evidence from my work.',
-          'I can present and answer a question about my choices.'
-        ]
-      }
-    }
-  ]
-};
-const STORE = 'golden-academy-v3-';
-let currentGrade = null;
-let currentDay = 0;
-
-function $(id) { return document.getElementById(id); }
+  }
+];
+const view = document.getElementById('dayView');
+const tabs = Array.from(document.querySelectorAll('.day-tab'));
+let current = 0;
 
 function esc(value) {
-  return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function storeKey() { return STORE + 'grade-' + currentGrade; }
-
-function getDone() {
-  try {
-    const list = JSON.parse(localStorage.getItem(storeKey()) || '[]');
-    return Array.isArray(list) ? list.filter(n => Number.isInteger(n)) : [];
-  } catch (err) {
-    return [];
-  }
-}
-
-function setDone(list) {
-  try { localStorage.setItem(storeKey(), JSON.stringify(list)); } catch (err) { /* storage may be unavailable */ }
-}
-
-function chooseGrade(grade) {
-  currentGrade = grade;
-  currentDay = 0;
-  $('home').classList.add('hidden');
-  $('classroom').classList.remove('hidden');
-  $('gradeTitle').textContent = 'Grade ' + grade;
-  $('gradeSub').textContent = grade === 2
-    ? 'Little Pattern Explorers'
-    : 'Golden Ratio Designers';
-  renderAll();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function goHome() {
-  $('classroom').classList.add('hidden');
-  $('home').classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function updateProgress() {
-  const total = LESSONS[currentGrade].length;
-  const done = getDone().length;
-  $('progressText').textContent = done + ' of ' + total + ' lessons completed';
-  $('progressFill').style.width = (done / total * 100) + '%';
-}
-
-function renderDays() {
-  const strip = $('dayButtons');
-  const done = getDone();
-  strip.style.setProperty('--days', LESSONS[currentGrade].length);
-  strip.innerHTML = LESSONS[currentGrade].map((lesson, index) => {
-    const label = lesson.kicker.split('·')[1] ? lesson.kicker.split('·')[1].trim() : '';
-    const classes = ['day-tab'];
-    if (index === currentDay) classes.push('active');
-    if (done.includes(index)) classes.push('done');
-    return '<button type="button" class="' + classes.join(' ') + '" data-day="' + index + '"' +
-      (index === currentDay ? ' aria-current="true"' : '') + '>' +
-      '<strong>Lesson ' + (index + 1) + '</strong><span>' + esc(label) + '</span></button>';
-  }).join('');
-}
-
-function block(num, title, sub, time, body, extraClass) {
-  return '<section class="teach-block ' + (extraClass || '') + '">' +
-    '<div class="block-head"><div class="block-num">' + num + '</div>' +
-    '<div class="block-title"><h3>' + esc(title) + '</h3>' +
-    (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' +
-    (time ? '<span class="time-chip">' + esc(time) + '</span>' : '') +
-    '</div>' + body + '</section>';
-}
-
-function readingHTML(L) {
-  const reading = L.reading;
-  let html = '<div class="reading-main"><h4>' + esc(reading.title) + '</h4><div class="prose">' +
-    reading.paragraphs.map(p => '<p>' + esc(p) + '</p>').join('') + '</div>';
-
-  if (reading.famous) {
-    html += '<div class="famous-note"><strong>' + esc(reading.famous.title) + '</strong>' +
-      esc(reading.famous.text) + '</div>';
-  }
-
-  if (reading.talk && reading.talk.length) {
-    html += '<div class="talk-list"><h4>Talk about it</h4>' +
-      reading.talk.map(item => '<details class="talk"><summary>' + esc(item.q) +
-        '</summary><p>' + esc(item.a) + '</p></details>').join('') + '</div>';
-  }
-
-  return html + '</div>';
-}
-
-function wordHTML(L) {
-  const word = L.word;
-  return '<div class="word-card">' +
-    '<p class="word-label">Word of the day</p>' +
-    '<p class="word">' + esc(word.word) + '</p>' +
-    '<p class="say">Say it: ' + esc(word.say) + '</p>' +
-    '<p class="meaning">' + esc(word.meaning) + '</p>' +
-    '<p class="example"><strong>For example:</strong> ' + esc(word.example) + '</p>' +
-    '</div>';
-}
-
-function teachHTML(L) {
-  const teach = L.teach;
-  return '<p class="teach-intro">' + esc(teach.intro) + '</p>' +
-    '<div class="teach-steps">' + teach.steps.map((step, index) =>
-      '<div class="teach-step"><div class="mini-num">' + (index + 1) + '</div><div>' +
-      '<p class="do">' + esc(step.do) + '</p>' +
-      '<p class="say"><strong>Say:</strong> ' + esc(step.say) + '</p></div></div>'
-    ).join('') + '</div>' +
-    '<p class="materials"><strong>You need:</strong> ' + esc(teach.materials) + '</p>' +
-    '<p class="fold-tip"><strong>Check:</strong> ' + esc(teach.check) + '</p>';
-}
-
-function notebookHTML(L) {
-  const nb = L.notebook;
-  let html = '<div class="notebook-card"><span class="write-this">Copy this</span>' +
-    '<p class="prompt">' + esc(nb.title) + '</p>' +
-    '<p class="prose">' + esc(nb.intro) + '</p>';
-
-  if (nb.patterns && nb.patterns.length) {
-    html += '<div class="pattern-grid">' + nb.patterns.map(item =>
-      '<div class="pattern-card"><p class="pattern-label">' + esc(item.label) + '</p>' +
-      '<p class="pattern-strip">' + esc(item.prompt) + '</p>' +
-      '<details class="answer"><summary>Show answer</summary><p>' + esc(item.answer) +
-      ' — ' + esc(item.why) + '</p></details></div>'
-    ).join('') + '</div>';
-  }
-
-  if (nb.tasks && nb.tasks.length) {
-    html += '<h4>Write this</h4><ul class="starters">' +
-      nb.tasks.map(task => '<li>' + esc(task) + '</li>').join('') + '</ul>';
-  }
-
-  if (nb.starters && nb.starters.length) {
-    html += '<h4>Finish these sentences</h4><ul class="starters">' +
-      nb.starters.map(line => '<li>' + esc(line) + '</li>').join('') + '</ul>';
-  }
-
-  return html + '</div>';
-}
-
-function facePlannerHTML() {
-  return '<div class="planner face-planner">' +
-    '<div class="planner-top"><span class="title">Projected golden-face guide</span>' +
-    '<button class="btn btn-small btn-ghost" id="toggleGuides" aria-pressed="true">Hide guides</button></div>' +
-    '<p class="planner-hint">Project this while children draw on the wooden board. ' +
-    'The oval is 8 units tall and 5 wide, so it is close to φ.</p>' +
-    '<div class="face-board" id="faceBoard">' +
-    '<svg viewBox="0 0 320 400" role="img" aria-label="Wooden board with a face guide: an oval 8 units tall and 5 wide, a fold line down the middle, eyes halfway, nose at 6 and mouth at 7.">' +
-    '<defs><linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0%" stop-color="#e2b57c"/><stop offset="50%" stop-color="#d3a066"/>' +
-    '<stop offset="100%" stop-color="#c08a4e"/></linearGradient></defs>' +
-    '<rect width="320" height="400" fill="url(#wood)"/>' +
-    '<g class="guide-layer" stroke="#6b3410" fill="none" stroke-linecap="round">' +
-    '<line x1="160" y1="44" x2="160" y2="356" stroke-dasharray="7 6" stroke-width="2"/>' +
-    '<ellipse cx="160" cy="200" rx="80" ry="128" stroke-width="2.5" stroke-dasharray="4 5"/>' +
-    '<line x1="80" y1="200" x2="240" y2="200" stroke-width="2"/>' +
-    '<line x1="92" y1="264" x2="228" y2="264" stroke-width="2"/>' +
-    '<line x1="100" y1="296" x2="220" y2="296" stroke-width="2"/>' +
-    '<circle cx="160" cy="200" r="3.5" fill="#6b3410"/>' +
-    '</g>' +
-    '<g class="guide-layer" fill="#4a2409" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">' +
-    '<text x="170" y="66">8 tall</text>' +
-    '<text x="246" y="204">5</text>' +
-    '<text x="168" y="196">eyes 4</text>' +
-    '<text x="168" y="260">nose 6</text>' +
-    '<text x="168" y="292">mouth 7</text>' +
-    '</g></svg></div>' +
-    '<div class="face-legend"><span><strong>8 tall</strong>top to chin</span>' +
-    '<span><strong>5 wide</strong>side to side</span>' +
-    '<span><strong>Eyes halfway</strong>at 4 units</span></div>' +
-    '</div>';
-}
-
-function artHTML(L) {
-  const art = L.art;
-  let html = '<div class="art-layout"><div class="art-brief">' +
-    '<span class="mode">' + esc(art.mode) + '</span>' +
-    '<p>' + esc(art.body) + '</p>' +
-    '<p class="supplies"><strong>Supplies:</strong> ' + esc(art.supplies) + '</p>' +
-    '</div><div><ol class="art-steps">' +
-    art.steps.map(step => '<li><span>' + esc(step) + '</span></li>').join('') +
-    '</ol>';
-  if (art.focus) {
-    html += '<p class="fold-tip"><strong>Teacher focus:</strong> ' + esc(art.focus) + '</p>';
-  }
-  html += '</div></div>';
-  if (art.face) html += facePlannerHTML();
-  else {
-    html += '<div class="gallery-note"><h4>Gallery check</h4><ul>' +
-      '<li>Matching points are the same distance from the fold line.</li>' +
-      '<li>One repeated detail appears on both sides.</li>' +
-      '<li>You can explain one choice using a mathematical word.</li>' +
-      '</ul></div>';
-  }
-  return html;
-}
-
-function quizHTML(games) {
-  return '<div class="game-grid"><div class="game-panel"><h4>' + esc(games.title) + ' · quick quiz</h4>' +
-    '<div id="quizMount">' + games.quiz.map((q, qi) =>
-      '<div class="qcard" data-q="' + qi + '"><p class="q">' + (qi + 1) + '. ' + esc(q.q) + '</p>' +
-      '<div class="answers">' + q.options.map((opt, oi) =>
-        '<button type="button" class="ans" data-q="' + qi + '" data-ans="' + oi + '">' + esc(opt) + '</button>'
-      ).join('') + '</div><p class="qwhy" data-why="' + qi + '">' + esc(q.why) + '</p></div>'
-    ).join('') + '</div><p class="quiz-score" id="quizScore">0 of ' + games.quiz.length + ' correct</p>' +
-    '</div><div class="game-panel"><h4>Match the words</h4>' +
-    '<p class="planner-hint">Tap a word, then tap its meaning.</p>' +
-    '<div class="match" id="matchGame"><div class="match-col">' +
-    games.pairs.map((pair, i) =>
-      '<button type="button" class="match-item" data-side="w" data-pair="' + i + '">' + esc(pair.word) + '</button>'
-    ).join('') + '</div><div class="match-col">' +
-    games.pairs.map((pair, i) => i).map(i => (i + 2) % games.pairs.length).map(i =>
-      '<button type="button" class="match-item" data-side="m" data-pair="' + i + '">' + esc(games.pairs[i].meaning) + '</button>'
-    ).join('') + '</div></div><p class="match-status" id="matchStatus">0 of ' + games.pairs.length + ' matched</p>' +
-    '</div></div>';
-}
-
-function wrapHTML(L) {
-  return '<div class="exit-grid"><div class="exit-box"><h4>Exit ticket</h4>' +
-    L.wrap.exit.map(line => '<p>' + esc(line) + '</p>').join('') + '</div>' +
-    '<div class="exit-box"><h4>Word of the day</h4>' +
-    '<p><strong>' + esc(L.word.word) + '</strong> — ' + esc(L.word.meaning) + '</p></div></div>' +
-    '<div class="checklist">' + L.wrap.checklist.map((line, i) =>
-      '<label><input type="checkbox" data-check="' + i + '"><span>' + esc(line) + '</span></label>'
-    ).join('') + '</div>';
-}
-
-function renderLesson() {
-  const L = LESSONS[currentGrade][currentDay];
-  const total = L.schedule.reduce((sum, item) => sum + parseInt(item[0], 10), 0);
-  let html = '<section class="lesson-hero">' +
-    '<p class="lesson-kicker">' + esc(L.kicker) + ' · Grade ' + currentGrade + '</p>' +
-    '<h2>' + esc(L.title) + '</h2>' +
-    '<p class="lesson-sub">' + esc(L.subtitle) + '</p>' +
-    '<div class="lesson-meta"><span class="chip">' + total + ' minutes</span>' +
-    '<span class="chip">6 teaching steps</span><span class="chip">Wooden board artwork</span></div></section>';
-
-  html += block('1', 'Big teaching point', L.objective, L.schedule[0][0],
-    '<div class="big-idea"><small>Remember this</small>' + esc(L.bigIdea) + '</div>', 'purple-top');
-  html += block('2', 'Read together', 'A short shared reading.', L.schedule[1][0], readingHTML(L), 'gold-top');
-  html += block('3', 'Word of the day', 'Say it, read it, use it.', L.schedule[2][0], wordHTML(L), 'green-top');
-  html += block('4', 'Teaching activity', L.teach.title, L.schedule[3][0], teachHTML(L));
-  html += block('5', 'Notebook activity', 'Everyone writes at the same time.', L.schedule[4][0], notebookHTML(L), 'purple-top');
-  html += block('6', 'Art block', 'Draw, paint and explain.', L.schedule[5][0], artHTML(L), 'green-top');
-
-  if (L.games) {
-    html += block('7', 'Golden games', 'Review together before you finish.', L.schedule[6] ? L.schedule[6][0] : '', quizHTML(L.games), 'gold-top');
-  }
-
-  const done = getDone().includes(currentDay);
-  html += block('✓', 'Finish and check', 'Say it, show it, explain it.', '',
-    wrapHTML(L) + '<div class="complete-row"><button type="button" class="btn btn-primary" id="completeBtn">' +
-    (done ? 'Lesson completed — tap to undo' : 'Mark lesson complete') + '</button>' +
-    (done ? '<span class="done-badge">Completed</span>' : '') + '</div>', 'gold-top');
-
-  $('lessonContent').innerHTML = html;
-  wireLesson(L);
-}
-
-function wireLesson(L) {
-  const completeBtn = $('completeBtn');
-  if (completeBtn) {
-    completeBtn.addEventListener('click', () => {
-      const done = getDone();
-      const at = done.indexOf(currentDay);
-      if (at === -1) done.push(currentDay);
-      else done.splice(at, 1);
-      setDone(done);
-      renderAll();
-    });
-  }
-
-  const toggle = $('toggleGuides');
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      const board = $('faceBoard');
-      const off = board.classList.toggle('guide-off');
-      toggle.textContent = off ? 'Show guides' : 'Hide guides';
-      toggle.setAttribute('aria-pressed', String(!off));
-    });
-  }
-
-  if (L.games) {
-    wireQuiz(L.games.quiz);
-    wireMatch(L.games.pairs);
-  }
-}
-
-function wireQuiz(questions) {
-  let score = 0;
-  let answered = 0;
-  document.querySelectorAll('#quizMount .ans').forEach(button => {
-    button.addEventListener('click', () => {
-      const qi = Number(button.dataset.q);
-      const chosen = Number(button.dataset.ans);
-      const card = button.closest('.qcard');
-      if (card.dataset.done === '1') return;
-      card.dataset.done = '1';
-      const correct = questions[qi].answer;
-      card.querySelectorAll('.ans').forEach(btn => {
-        btn.disabled = true;
-        if (Number(btn.dataset.ans) === correct) btn.classList.add('correct');
-      });
-      if (chosen !== correct) button.classList.add('wrong');
-      else score += 1;
-      answered += 1;
-      card.querySelector('.qwhy').classList.add('show');
-      $('quizScore').textContent = score + ' of ' + questions.length + ' correct';
-      if (answered === questions.length) {
-        $('quizScore').textContent = score + ' of ' + questions.length + ' correct — ' +
-          (score === questions.length ? 'perfect score!' : 'review the green answers.');
-      }
-    });
+  return String(value).replace(/[&<>"']/g, function (ch) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
   });
 }
 
-function wireMatch(pairs) {
-  let selectedWord = null;
-  let selectedMeaning = null;
-  let matched = 0;
+function gradeCard(grade, data, extra) {
+  const name = grade === 2 ? 'Little Pattern Explorers' : 'Golden Ratio Designers';
+  return `
+    <article class="card ${grade === 4 ? 'g4' : ''} ${extra || ''}">
+      <span class="grade-chip">Grade ${grade}</span>
+      <p class="grade-name">${name}</p>
+      <h3>${esc(data.title)}</h3>
+      <span class="tag">${esc(data.tag)}</span>
+      <ol>${data.steps.map(function (step) { return `<li>${esc(step)}</li>`; }).join('')}</ol>
+      ${data.note ? `<p class="note">${esc(data.note)}</p>` : ''}
+    </article>`;
+}
 
-  const clearWrong = () => {
-    document.querySelectorAll('#matchGame .match-item.wrong').forEach(el => el.classList.remove('wrong'));
-  };
+function pairCards(data) {
+  return `<div class="pair">${gradeCard(2, data.g2)}${gradeCard(4, data.g4)}</div>`;
+}
 
-  document.querySelectorAll('#matchGame .match-item').forEach(item => {
-    item.addEventListener('click', () => {
-      if (item.classList.contains('matched')) return;
-      if (item.dataset.side === 'w') {
-        if (selectedWord) selectedWord.classList.remove('selected');
-        selectedWord = item;
-      } else {
-        if (selectedMeaning) selectedMeaning.classList.remove('selected');
-        selectedMeaning = item;
-      }
-      item.classList.add('selected');
-      if (!selectedWord || !selectedMeaning) return;
+function heroHTML(d) {
+  return `
+    <section class="block day-hero">
+      <p class="kicker">${esc(d.kicker)}</p>
+      <h2>${esc(d.title)}</h2>
+      <p>${esc(d.bigIdea)}</p>
+    </section>`;
+}
 
-      const word = selectedWord;
-      const meaning = selectedMeaning;
-      selectedWord = null;
-      selectedMeaning = null;
+function readingHTML(d) {
+  const r = d.reading;
+  return `
+    <section class="block reading">
+      <p class="block-label">Read together · both grades</p>
+      <h3>${esc(r.title)}</h3>
+      ${r.paragraphs.map(function (p) { return `<p>${esc(p)}</p>`; }).join('')}
+    </section>`;
+}
 
-      if (word.dataset.pair === meaning.dataset.pair) {
-        word.classList.remove('selected');
-        meaning.classList.remove('selected');
-        word.classList.add('matched');
-        meaning.classList.add('matched');
-        matched += 1;
-        $('matchStatus').textContent = matched + ' of ' + pairs.length + ' matched' +
-          (matched === pairs.length ? ' — all matched!' : '');
-      } else {
-        word.classList.add('wrong');
-        meaning.classList.add('wrong');
-        setTimeout(() => {
-          word.classList.remove('wrong', 'selected');
-          meaning.classList.remove('wrong', 'selected');
-        }, 550);
-        $('matchStatus').textContent = 'Not a match — try again.';
-      }
-    });
+function wordHTML(d) {
+  const w = d.word;
+  return `
+    <section class="block word">
+      <p class="block-label">Word of the day · both grades</p>
+      <div class="word-head">
+        <div class="word-big">${esc(w.word)}</div>
+        <div class="word-say">Say it: ${esc(w.say)}</div>
+      </div>
+      <p class="sub">One word, two friendly explanations.</p>
+      <div class="pair">
+        <article class="card word-card">
+          <span class="grade-chip">Grade 2</span>
+          <p class="meaning">${esc(w.g2.meaning)}</p>
+          <p class="example">Example: ${esc(w.g2.example)}</p>
+        </article>
+        <article class="card word-card g4">
+          <span class="grade-chip">Grade 4</span>
+          <p class="meaning">${esc(w.g4.meaning)}</p>
+          <p class="example">Example: ${esc(w.g4.example)}</p>
+        </article>
+      </div>
+    </section>`;
+}
+
+function lessonHTML(d) {
+  return `
+    <section class="block">
+      <p class="block-label">Same lesson · both grades</p>
+      <h2>${esc(d.lesson.title)}</h2>
+      <div class="lesson-grid">
+        ${d.lesson.steps.map(function (step, index) {
+          return `
+            <div class="step">
+              <div class="step-num">${index + 1}</div>
+              <p><strong>${esc(step.t)}</strong><br>${esc(step.d)}</p>
+            </div>`;
+        }).join('')}
+      </div>
+    </section>`;
+}
+
+function activityHTML(d) {
+  return `
+    <section class="block">
+      <p class="block-label">Activity · two ways, side by side</p>
+      <h2>Now you try it</h2>
+      <p class="sub">Grade 2 works on the left. Grade 4 works on the right.</p>
+      ${pairCards(d.activity)}
+    </section>`;
+}
+
+function challengeHTML(d) {
+  return `
+    <section class="block">
+      <p class="block-label">Challenge · both grades</p>
+      <h2>End-of-day challenge</h2>
+      <div class="pair">
+        <article class="card challenge-card">
+          <span class="grade-chip">Grade 2</span>
+          <h3>${esc(d.challenge.g2.title)}</h3>
+          <p>${esc(d.challenge.g2.text)}</p>
+          <p class="challenge-line">${esc(d.challenge.g2.line)}</p>
+        </article>
+        <article class="card challenge-card g4">
+          <span class="grade-chip">Grade 4</span>
+          <h3>${esc(d.challenge.g4.title)}</h3>
+          <p>${esc(d.challenge.g4.text)}</p>
+          <p class="challenge-line">${esc(d.challenge.g4.line)}</p>
+        </article>
+      </div>
+    </section>`;
+}
+
+function quizHTML(d) {
+  return `
+    <section class="block quiz">
+      <p class="block-label">Quiz · solve together</p>
+      <h2>Three questions</h2>
+      <p class="sub">One quiz for both grades. Click an answer to see the explanation.</p>
+      ${d.quiz.map(function (item, index) {
+        return `
+          <div class="q-card" data-answer="${item.answer}">
+            <div class="q-num">Question ${index + 1}</div>
+            <p class="q-text">${esc(item.q)}</p>
+            <div class="options">
+              ${item.options.map(function (option, i) {
+                return `<button class="opt" type="button" data-i="${i}">${esc(option)}</button>`;
+              }).join('')}
+            </div>
+            <p class="why"><strong>Answer:</strong> ${esc(item.options[item.answer])} · ${esc(item.why)}</p>
+          </div>`;
+      }).join('')}
+    </section>`;
+}
+
+function paintHTML(d) {
+  return `
+    <section class="block">
+      <p class="block-label">Paint day · no new teaching</p>
+      <h2>${esc(d.paint.title)}</h2>
+      <div class="paint-grid">
+        ${d.paint.steps.map(function (step) {
+          return `<div class="paint-step"><b>${esc(step.t)}</b>${esc(step.d)}</div>`;
+        }).join('')}
+      </div>
+    </section>`;
+}
+
+function renderDay() {
+  const d = DAYS[current];
+  let html = heroHTML(d);
+  if (d.reading) {
+    html += readingHTML(d) + wordHTML(d) + lessonHTML(d);
+  }
+  if (d.paint) {
+    html += paintHTML(d);
+  }
+  html += activityHTML(d);
+  if (d.quiz) {
+    html += quizHTML(d);
+  }
+  html += challengeHTML(d);
+  view.innerHTML = html;
+
+  tabs.forEach(function (tab, index) {
+    tab.classList.toggle('active', index === current);
+    if (index === current) {
+      tab.setAttribute('aria-current', 'true');
+    } else {
+      tab.removeAttribute('aria-current');
+    }
   });
 }
 
-function renderAll() {
-  renderDays();
-  renderLesson();
-  updateProgress();
+function selectDay(index) {
+  current = index;
+  renderDay();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-document.querySelectorAll('.grade-card').forEach(card => {
-  card.addEventListener('click', () => chooseGrade(Number(card.dataset.grade)));
+tabs.forEach(function (tab, index) {
+  tab.addEventListener('click', function () { selectDay(index); });
 });
 
-$('backHome').addEventListener('click', goHome);
-$('printLesson').addEventListener('click', () => window.print());
-
-$('dayButtons').addEventListener('click', event => {
-  const tab = event.target.closest('[data-day]');
-  if (!tab) return;
-  currentDay = Number(tab.dataset.day);
-  renderAll();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+view.addEventListener('click', function (event) {
+  const option = event.target.closest('.opt');
+  if (!option) return;
+  const card = option.closest('.q-card');
+  if (!card || card.dataset.done) return;
+  card.dataset.done = '1';
+  const answer = Number(card.dataset.answer);
+  card.querySelectorAll('.opt').forEach(function (button, index) {
+    button.disabled = true;
+    if (index === answer) button.classList.add('correct');
+  });
+  if (Number(option.dataset.i) !== answer) {
+    option.classList.add('wrong');
+  }
+  card.querySelector('.why').classList.add('show');
 });
 
-$('bigType').addEventListener('click', () => {
-  const on = document.documentElement.classList.toggle('big-type');
-  $('bigType').setAttribute('aria-pressed', String(on));
-  $('bigType').textContent = on ? 'Smaller text' : 'Bigger text';
-});
-
+selectDay(0);
 </script>
 </body>
 </html>
