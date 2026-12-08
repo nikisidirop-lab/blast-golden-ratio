@@ -474,7 +474,7 @@ footer {
 
 .scale-demo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, .8fr) auto minmax(0, 1.8fr);
   gap: 18px;
   align-items: center;
   margin: 18px 0;
@@ -492,7 +492,7 @@ footer {
 .grid-figure svg {
   display: block;
   width: 100%;
-  max-width: 280px;
+  max-width: 160px;
   height: auto;
   margin: 0 auto;
   border: 1px solid #cfdcf2;
@@ -500,7 +500,7 @@ footer {
   background: #fff;
 }
 
-.grid-figure.big svg { max-width: 360px; }
+.grid-figure.big svg { max-width: 560px; }
 
 .grid-figure figcaption {
   margin-top: 8px;
@@ -603,6 +603,8 @@ footer {
   .reading p { font-size: 1.04rem; }
   .scale-arrow b { font-size: 1.3rem; }
   .scale-arrow span { max-width: none; }
+  .grid-figure svg { max-width: 96px; }
+  .grid-figure.big svg { max-width: 100%; }
   .face-board { max-width: 420px; margin: 0 auto; }
 }
 
@@ -693,7 +695,7 @@ const DAYS = [
         `#####`,
         `..#..`
       ],
-      intro: `Here is the small tree we give you. It fits in a 5 by 5 grid. Copy it into the big 10 by 10 grid. Every small square becomes 2 squares, so the tree keeps the same shape.`,
+      intro: `Here is the small tree we give you. It fits in a 5 by 5 grid. Copy it into the big 10 by 10 grid. Every small square becomes 2 squares, and the squares on your paper are bigger, so the tree grows.`,
       g2: {
         title: `Copy it square by square`,
         tag: `Grid paper · pencil · 10 minutes`,
@@ -820,7 +822,7 @@ const DAYS = [
         `##.##`,
         `#####`
       ],
-      intro: `Here is the small present we give you. It fits in a 5 by 5 grid. Copy it into the big 10 by 10 grid. Every small square becomes 2 squares, so the present keeps the same shape.`,
+      intro: `Here is the small present we give you. It fits in a 5 by 5 grid. Copy it into the big 10 by 10 grid. Every small square becomes 2 squares, and the squares on your paper are bigger, so the present grows.`,
       g2: {
         title: `Copy it square by square`,
         tag: `Grid paper · pencil · 10 minutes`,
@@ -1086,16 +1088,16 @@ function scaleHTML(d) {
       <p class="sub">${esc(s.intro)}</p>
       <div class="scale-demo">
         <figure class="grid-figure">
-          ${pixelGridSVG(s.pattern, 48, { fill: fill, grid: grid, label: 'Small ' + s.shape + ' on a 5 by 5 grid' })}
-          <figcaption>Here is the ${s.shape} we give you · ${small} × ${small} grid</figcaption>
+          ${pixelGridSVG(s.pattern, 32, { fill: fill, grid: grid, label: 'Small ' + s.shape + ' on a 5 by 5 grid' })}
+          <figcaption>Here is the ${s.shape} we give you · ${small} × ${small} small grid</figcaption>
         </figure>
         <div class="scale-arrow">
           <b>×2</b>
-          <span>every square becomes 2 by 2</span>
+          <span>each small square becomes a 2 × 2 block of bigger squares</span>
         </div>
         <figure class="grid-figure big">
-          ${pixelGridSVG(empty, 34, { fill: fill, grid: grid, label: 'Empty ' + big + ' by ' + big + ' grid for the bigger ' + s.shape })}
-          <figcaption>Your paper · ${big} × ${big} grid</figcaption>
+          ${pixelGridSVG(empty, 56, { fill: fill, grid: grid, label: 'Empty ' + big + ' by ' + big + ' grid for the bigger ' + s.shape })}
+          <figcaption>Your paper · ${big} × ${big} big grid</figcaption>
         </figure>
       </div>
       ${pairCards(s)}
